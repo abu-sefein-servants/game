@@ -5095,7 +5095,7 @@ function zHome(){
   placeEl.textContent = "مسابقة زكريا";
   if(!Z.ok){ root.innerHTML = '<div class="zwrap"><p class="hint">بيحمّل…</p></div>'; zLoad(zHome); return; }
   var me = zMe();
-  if(zLive() && !me.fm){ return zFam(); }
+  if(zLive() && !me.fm && !isAdmin()){ return zFam(); }   /* إنت مش محتاج تختار أسرة */
 
   var list = ["t"].concat(ZCH).filter(function(ch){ return ch !== "t" || zState("t") === "open" || zState("t") === "late"; });
   var cur = list.filter(function(ch){ return zState(ch) === "open" || zState(ch) === "late"; })[0]
