@@ -4987,6 +4987,7 @@ pwaInit();
    ═══════════════════════════════════════════════════════════════ */
 var ZFAM = { f1:"أسرة ١", f2:"أسرة ٢", f3:"أسرة ٣", x:"مش مسجّل في أسرة" };
 var ZCH = ["1","2","3","4","5","6","7","8","9","10","11","12","13","14"];
+var ZLATE = 600000;      /* ١٠ دقايق بعد القفل لحد اللي بدأ يخلّص */
 var ZSEC = 20;            /* ثواني كل سؤال */
 var ZGRACE = 2;           /* ثانيتين للنت قبل ما الوقت يتحسب */
 var ZIMG = { "1":"z/1.jpg","2":"z/2.jpg","3":"z/3.jpg","4":"z/4.jpg","5":"z/5.jpg","6":"z/6.jpg","7":"z/7.jpg",
@@ -5000,7 +5001,7 @@ function zState(ch){
   var c = Z.cfg[ch];
   if(!c || !c.o || !c.c) return "none";
   var now = Date.now();
-  return now < ms(c.o) ? "soon" : (now > ms(c.c) ? "shut" : "open");
+  return now < ms(c.o) ? "soon" : (now <= ms(c.c) ? "open" : (now <= ms(c.c) + ZLATE ? "late" : "shut"));
 }
 function zPts(a, k){
   if(!a || a.c !== k) return { p:0, t:0 };
@@ -5071,6 +5072,7 @@ function zScoreOf(uid, ch){
   }
   return any ? { p:p, t:t } : null;
 }
+function zQs(n){ return ar(n) + (n > 10 ? " سؤال" : " أسئلة"); }
 function zClosedList(){ return ZCH.filter(function(ch){ return zState(ch) === "shut"; }); }
 function zLoadAllClosed(cb){
   var L = zClosedList(), n = L.length;
@@ -5085,7 +5087,7 @@ function zBrand(){
     '<img src="z/church.webp" alt="لوجو كنيسة الشهيدة رفقة وأولادها الخمسة"></div>';
 }
 function zPrize(){
-  return '<div class="zcard zprize"><b>جوايز قيّمة للأوائل 🏆</b><span>كل جولة بتفرق، والترتيب بيتجمع لحد آخر إصحاح. العب كل أسبوع ومتسيبش جولة تفوتك.</span></div>';
+  return '<div class="zcard zprize"><b>جوايز قيّمة للأوائل 🏆</b><span>الجولة كل اتنين من ١٠ لـ ١١ بالليل. كل جولة بتفرق، والترتيب بيتجمع لحد آخر إصحاح. وفيه هدية لأمناء الأسرة اللي ولادها أكتر مشاركة.</span></div>';
 }
 
 /* ── الشاشة الرئيسية ── */
@@ -5095,8 +5097,8 @@ function zHome(){
   var me = zMe();
   if(zLive() && !me.fm){ return zFam(); }
 
-  var list = ["t"].concat(ZCH).filter(function(ch){ return ch !== "t" || zState("t") === "open"; });
-  var cur = list.filter(function(ch){ return zState(ch) === "open"; })[0]
+  var list = ["t"].concat(ZCH).filter(function(ch){ return ch !== "t" || zState("t") === "open" || zState("t") === "late"; });
+  var cur = list.filter(function(ch){ return zState(ch) === "open" || zState(ch) === "late"; })[0]
          || ZCH.filter(function(ch){ return zState(ch) === "soon"; })[0];
   var feat = "";
   if(!Object.keys(Z.cfg).length){
@@ -5105,27 +5107,29 @@ function zHome(){
   } else if(cur){
     var c = Z.cfg[cur], s = zState(cur), r = Z.runs[zRid(cur)];
     var btn = "", note = "";
-    if(s === "soon"){ note = "بتفتح " + zDate(ms(c.o)); }
+    if(s === "soon"){ note = "بتفتح " + zDate(ms(c.o)) + "<br>" + zQs(c.q||15) + " — الجولة مفتوحة ساعة واحدة بس"; }
+    else if(s === "late" && !(r && !r.done)){ note = (r && r.done ? "خلصتها ✓ " : "الجولة قفلت. ") + "النتيجة هتظهر " + zClock(ms(c.c) + ZLATE); }
     else if(r && r.done){ note = "خلصتها ✓ النتيجة والإجابات الصح هتظهر بعد ما تقفل"; }
     else { btn = '<button class="btn btn-go wide" id="z-go">'+(r && r.i ? "كمّل من سؤال "+ar(r.i+1) : "ادخل الحكاية")+'</button>';
-           note = ar(c.q||8) + " أسئلة — " + ar(ZSEC) + " ثانية لكل سؤال — محاولة واحدة<br>بتقفل " + zDate(ms(c.c)); }
+           note = zQs(c.q||15) + " — " + ar(ZSEC) + " ثانية لكل سؤال — محاولة واحدة<br>" + (s === "late" ? "كمّل بسرعة، الجولة قفلت" : "بتقفل " + zClock(ms(c.c)) + " — ابدأ بدري عشان تلحق"); }
     feat = '<div class="zcard zfeat">'+zArt(cur)+'<div class="zscrim"></div><div class="zfin">'+
-      '<span class="zchip">'+(s==="open"?"مفتوحة دلوقتي":"الجولة الجاية")+'</span>'+
+      '<span class="zchip">'+(s==="open"?"مفتوحة دلوقتي":(s==="late"?"قفلت":"الجولة الجاية"))+'</span>'+
       '<b class="zbig">'+zName(cur)+'</b><p class="zsub">'+esc(zTitle(cur))+'</p>'+
       '<p class="znote">'+note+'</p>'+btn+'</div></div>';
   } else {
     feat = '<div class="zcard zfeat"><div class="zfin"><b class="zbig">خلصت الجولات</b><p>شوف لوحة النتايج.</p></div></div>';
   }
 
-  var shown = (Z.cfg.t && (zState("t") === "open" || Z.runs[zRid("t")])) ? ["t"].concat(ZCH) : ZCH;
+  var shown = (Z.cfg.t && (zState("t") === "open" || zState("t") === "late" || Z.runs[zRid("t")])) ? ["t"].concat(ZCH) : ZCH;
   var rows = shown.map(function(ch){
     var s = zState(ch), c = Z.cfg[ch] || {}, r = Z.runs[zRid(ch)], right = "";
     if(s === "soon") right = "بتفتح " + fmtDay(ms(c.o));
     else if(s === "open") right = r && r.done ? "خلصتها ✓" : "مفتوحة";
+    else if(s === "late") right = "النتيجة " + zClock(ms(c.c) + ZLATE);
     else if(s === "shut"){ var sc = zScoreOf(FB.uid, ch); right = sc ? ar(sc.p) + " نقطة" : (Z.closed[ch] ? "ملعبتهاش" : "…");
       if(!Z.closed[ch]) zLoadClosed(ch, function(){ if(st.screen === "menu" && !Z.play) zHome(); }); }
     else right = "—";
-    return '<button class="zrow'+(s==="shut"?" zshut":"")+(s==="soon"||s==="none"?" zlock":"")+'" data-ch="'+ch+'"'+(s==="shut"?"":" disabled")+'>'+
+    return '<button class="zrow'+(s==="shut"?" zshut":"")+(s==="soon"||s==="none"||s==="late"?" zlock":"")+'" data-ch="'+ch+'"'+(s==="shut"?"":" disabled")+'>'+
       '<b>'+zName(ch)+(c.t?' — '+esc(c.t):'')+'</b><i>'+right+'</i></button>';
   }).join("");
 
@@ -5164,7 +5168,7 @@ function zFam(){
   placeEl.textContent = "أسرتك";
   root.innerHTML = '<div class="zwrap">'+zBrand()+'<div class="zcard" style="padding:20px">'+
     '<b class="zbig" style="font-size:26px">إنت في أنهي أسرة؟</b>'+
-    '<p class="zsm" style="margin:8px 0 16px">نقطك بتتحسب لأسرتك كمان. لو إنت مش مسجّل في أسرة من الأسر التلاتة، اختار «مش مسجّل في أسرة» وهتلعب عادي وتدخل ترتيب الأفراد. بتختار مرة واحدة بس، فاتأكد قبل ما تدوس.</p>'+
+    '<p class="zsm" style="margin:8px 0 16px">الترتيب فردي، بس كل جولة بتلعبها بتتحسب «مشاركة» لأسرتك. لو إنت مش مسجّل في أسرة من الأسر التلاتة، اختار «مش مسجّل في أسرة» وهتلعب عادي. بتختار مرة واحدة بس، فاتأكد قبل ما تدوس.</p>'+
     '<div class="zfams">'+Object.keys(ZFAM).map(function(k){
       return '<button class="zfam" data-f="'+k+'">'+ZFAM[k]+'</button>'; }).join("")+'</div>'+
     '<p class="lerr" id="zf-e">&nbsp;</p></div></div>';
@@ -5198,7 +5202,7 @@ function zIntro(){
       '<b class="zbig">'+zName(P.ch)+'</b><p class="zsub">'+esc(zTitle(P.ch))+'</p></div></div>'+
     (c.d ? '<div class="zcard zscene">'+esc(c.d)+'</div>' : '')+
     '<div class="zcard zrules"><b>قبل ما تبدأ</b><ul>'+
-      '<li>'+ar(c.q||8)+' أسئلة، ولكل سؤال '+ar(ZSEC)+' ثانية.</li>'+
+      '<li>'+zQs(c.q||15)+'، ولكل سؤال '+ar(ZSEC)+' ثانية.</li>'+
       '<li>الإجابة الصح في أول ١٠ ثواني بـ١٠ نقط، وبعدها تقل نقطة كل ثانية.</li>'+
       '<li>محاولة واحدة بس، ومفيش رجوع لسؤال اتجاوب.</li>'+
       '<li><b>لو خرجت من الصفحة والسؤال مفتوح، السؤال يتحسب غلط.</b></li>'+
@@ -5229,7 +5233,7 @@ function zEnsureRun(ch, ok, bad){
 /* افتح السؤال اللي عليه الدور — أو كمّل سؤال كان مفتوح */
 function zNextQ(){
   var P = Z.play, id = zRid(P.ch), ref = FB.db.collection("zruns").doc(id), r = Z.runs[id];
-  var q = (Z.cfg[P.ch] || {}).q || 8;
+  var q = (Z.cfg[P.ch] || {}).q || 15;
   if(r.done || r.i >= q){ P.phase = "end"; return zEnd(); }
   zBusy("بيجهّز السؤال…");
   var step = (r.cur > r.i)
@@ -5339,7 +5343,7 @@ function zEnd(){
   placeEl.textContent = zName(P.ch);
   root.innerHTML = '<div class="zwrap"><div class="zcard zfeat">'+zArt(P.ch)+'<div class="zscrim"></div><div class="zfin">'+
     '<span class="zchip">خلصت ✓</span><b class="zbig">إجاباتك اتسجلت</b>'+
-    '<p class="znote">النتيجة والإجابات الصح هتظهر بعد ما الجولة تقفل'+(c.c?' '+zDate(ms(c.c)):'')+'.</p></div></div>'+
+    '<p class="znote">النتيجة والإجابات الصح هتظهر '+(c.c?zDate(ms(c.c)+ZLATE):'بعد ما الجولة تقفل')+'.</p></div></div>'+
     '<button class="btn btn-go wide" id="z-h">الرئيسية</button></div>';
   document.getElementById("z-h").onclick = function(){ snd("tap"); Z.play = null; Z.ok = 0; go("menu"); };
 }
@@ -5379,7 +5383,7 @@ function zBoard(){
   zBusy("بيحسب النتايج…");
   var pre = (zState("t") === "shut") ? function(f){ zLoadClosed("t", function(){ zLoadAllClosed(f); }); } : zLoadAllClosed;
   pre(function(){
-    var L = zClosedList(), tab = Z.tab || "fam";
+    var L = zClosedList(), tab = Z.tab || "ind";
     if(!L.length && zState("t") === "shut" && Z.closed.t) L = ["t"];   /* يوم التجربة */
     var ppl = Object.keys(FB.players).map(function(u){
       var p = FB.players[u], tot = 0, tm = 0, n = 0;
@@ -5390,24 +5394,24 @@ function zBoard(){
     var last = L[L.length - 1];
     var fams = ["f1","f2","f3"].map(function(f){
       var m = ppl.filter(function(x){ return x.fm === f; });
-      var sum = m.reduce(function(s, x){ return s + x.p; }, 0);
+      var sum = m.reduce(function(s, x){ return s + x.played; }, 0);
       var pl = last ? m.filter(function(x){ return zScoreOf(x.u, last); }).length : 0;
-      return { f:f, m:m.length, avg: m.length ? Math.round(sum / m.length * 10) / 10 : 0, pl:pl };
+      return { f:f, m:m.length, avg:sum, pl:pl };
     }).sort(function(a, b){ return b.avg - a.avg; });
     var top = Math.max(1, fams[0].avg);
     var body;
     if(!L.length) body = '<div class="zcard" style="padding:20px">لسه مفيش جولة قفلت. الترتيب بيظهر بعد ما أول جولة تقفل.</div>';
     else if(tab === "fam") body = fams.map(function(f, i){
-      return '<div class="zcard zfr"><div class="zfrh"><b>'+ar(i+1)+' — '+ZFAM[f.f]+'</b><span>'+ar(f.avg)+' نقطة للفرد</span></div>'+
+      return '<div class="zcard zfr"><div class="zfrh"><b>'+ar(i+1)+' — '+ZFAM[f.f]+'</b><span>'+ar(f.avg)+' مشاركة</span></div>'+
         '<div class="zbar"><i style="width:'+(f.avg / top * 100)+'%"></i></div>'+
         '<span class="zsm">'+ar(f.pl)+' من '+ar(f.m)+' لعبوا '+zName(last)+'</span></div>'; }).join("")+
-      '<p class="zsm" style="margin:6px 4px">الترتيب بمتوسط نقط الفرد. الجولة المفتوحة بتدخل بعد ما تقفل.</p>';
+      '<p class="zsm" style="margin:6px 4px">كل واحد بيلعب جولة بيزوّد أسرته مشاركة. الأسرة اللي مشاركاتها أكتر في آخر المسابقة، أمناءها ياخدوا هدية. الترتيب نفسه فردي.</p>';
     else body = ind.slice(0, 50).map(function(x, i){
       return '<div class="zrow'+(x.u===FB.uid?" zmine":"")+'"><b>'+ar(i+1)+'. '+esc(x.n)+' <small>'+(ZFAM[x.fm]&&x.fm!=="x"?ZFAM[x.fm]:"")+'</small></b><i>'+ar(x.p)+'</i></div>'; }).join("");
     var myI = ind.findIndex(function(x){ return x.u === FB.uid; });
     root.innerHTML = '<div class="zwrap">'+zBrand()+'<div class="zhd"><div><b class="ztl">لوحة النتايج</b>'+
       (last?'<span class="zsm">بعد '+zName(last)+'</span>':'')+'</div></div>'+
-      '<div class="ztabs"><button class="'+(tab==="fam"?"on":"")+'" data-t="fam">الأسر</button><button class="'+(tab==="ind"?"on":"")+'" data-t="ind">الأفراد</button></div>'+
+      '<div class="ztabs"><button class="'+(tab==="ind"?"on":"")+'" data-t="ind">الترتيب</button><button class="'+(tab==="fam"?"on":"")+'" data-t="fam">مشاركة الأسر</button></div>'+
       body+
       (myI >= 0 ? '<div class="zcard zme"><div><span>ترتيبك</span><b>الـ '+ar(myI+1)+' من '+ar(ind.length)+'</b></div><div><span>نقطك</span><b>'+ar(ind[myI].p)+'</b></div></div>' : '')+
       '<button class="btn btn-go wide" id="z-h" style="margin-top:12px">رجوع</button></div>';
@@ -5418,12 +5422,12 @@ function zBoard(){
 
 /* ═══ الإدارة — ليك إنت بس ═══ */
 function zDefaultSchedule(){
-  /* مصر من ديسمبر لمارس على توقيت +٢ */
-  function at(y, m, d, h, mi, s){ return new Date(Date.UTC(y, m - 1, d, h - 2, mi, s || 0)); }
-  var S = { "1":{ o:at(2026,12,1,18,0), c:at(2026,12,5,23,59,59) } };
-  for(var n = 2; n <= 14; n++){
-    var o = at(2026,12,6,21,0); o.setUTCDate(o.getUTCDate() + 7 * (n - 2));
-    var c = at(2026,12,12,23,59,59); c.setUTCDate(c.getUTCDate() + 7 * (n - 2));
+  /* كل اتنين من ١٠ لـ ١١ بالليل، مصر على توقيت +٢ من ديسمبر لمارس */
+  function at(y, m, d, h, mi){ return new Date(Date.UTC(y, m - 1, d, h - 2, mi)); }
+  var S = {};
+  for(var n = 1; n <= 14; n++){
+    var o = at(2026,12,7,22,0); o.setUTCDate(o.getUTCDate() + 7 * (n - 1));
+    var c = at(2026,12,7,23,0); c.setUTCDate(c.getUTCDate() + 7 * (n - 1));
     S[String(n)] = { o:o, c:c };
   }
   return S;
@@ -5436,7 +5440,7 @@ function zAdmin(){
   var rows = ["t"].concat(ZCH).map(function(ch){
     var c = Z.cfg[ch] || {}, played = 0, done = 0;
     Object.keys(Z.runs).forEach(function(k){ var r = Z.runs[k]; if(r.ch === ch){ played++; if(r.done) done++; } });
-    return '<div class="zcard zadr"><b>'+zName(ch)+' <small>'+(c.q ? ar(c.q)+" أسئلة" : "مفيش أسئلة")+' — '+ar(done)+' خلصوا من '+ar(played)+'</small></b>'+
+    return '<div class="zcard zadr"><b>'+zName(ch)+' <small>'+(c.q ? zQs(c.q) : "مفيش أسئلة")+' — '+ar(done)+' خلصوا من '+ar(played)+'</small></b>'+
       '<label>بتفتح<input type="datetime-local" data-ch="'+ch+'" data-k="o" value="'+dt(c.o)+'"></label>'+
       '<label>بتقفل<input type="datetime-local" data-ch="'+ch+'" data-k="c" value="'+dt(c.c)+'"></label></div>';
   }).join("");
