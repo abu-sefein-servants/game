@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="جوّه الحكاية">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>جوّه الحكاية — مسابقة سفر زكريا</title>
+<title>جوّه الحكاية — مسابقة سفر زكريا | اجتماع أبو سيفين للشباب</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1173,6 +1173,15 @@ body:has(.testbar){padding-bottom:46px}
 .zadr small{color:var(--dim);font-weight:400}
 .zadr label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
 .zadr input{font-family:inherit;background:var(--panel-2);color:var(--parchment);border:1px solid var(--edge);border-radius:10px;padding:8px;min-height:40px}
+
+.zbrand{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:2px 0 12px;padding:10px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--edge)}
+.zbrand img{width:46px;height:46px;object-fit:contain;flex:none}
+.zbrand div{flex:1;text-align:center;line-height:1.35}
+.zbrand b{display:block;font-size:14px;color:var(--gold-soft)}
+.zbrand span{display:block;font-size:11px;color:var(--dim)}
+.zprize{padding:14px 16px;border-color:var(--line);background:linear-gradient(135deg,rgba(217,165,60,.18),var(--panel) 70%)}
+.zprize b{display:block;font-size:17px;color:var(--gold-soft)}
+.zprize span{display:block;font-size:13px;color:#d8cbd6;margin-top:4px;line-height:1.7}
 </style>
 </head>
 
@@ -1195,7 +1204,7 @@ body:has(.testbar){padding-bottom:46px}
   </div>
   <div class="track" id="track"></div>
   <div id="root"></div>
-  <p class="foot"><b class="fchurch">كنيسة الشهيدة رفقة وأولادها الخمسة — القناطر الخيرية</b></p>
+  <p class="foot"><b class="fchurch">اجتماع أبو سيفين للشباب — كنيسة الشهيدة رفقة وأولادها الخمسة بالقناطر الخيرية</b></p>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -4976,7 +4985,7 @@ pwaInit();
    - الإجابة الصح متوصلش للموبايل غير بعد ما الجولة تقفل.
    - النقط بتتحسب من وقت السيرفر: ١٠ لحد ١٠ ثواني، وبعدها تقل نقطة كل ثانية.
    ═══════════════════════════════════════════════════════════════ */
-var ZFAM = { f1:"أسرة ١", f2:"أسرة ٢", f3:"أسرة ٣", x:"مش في أسرة من التلاتة" };
+var ZFAM = { f1:"أسرة ١", f2:"أسرة ٢", f3:"أسرة ٣", x:"مش مسجّل في أسرة" };
 var ZCH = ["1","2","3","4","5","6","7","8","9","10","11","12","13","14"];
 var ZSEC = 20;            /* ثواني كل سؤال */
 var ZGRACE = 2;           /* ثانيتين للنت قبل ما الوقت يتحسب */
@@ -5069,6 +5078,16 @@ function zLoadAllClosed(cb){
   L.forEach(function(ch){ zLoadClosed(ch, function(){ if(--n === 0) cb && cb(); }); });
 }
 
+
+function zBrand(){
+  return '<div class="zbrand"><img src="z/meeting.webp" alt="لوجو اجتماع أبو سيفين للشباب">'+
+    '<div><b>اجتماع أبو سيفين للشباب</b><span>كنيسة الشهيدة رفقة وأولادها الخمسة بالقناطر الخيرية</span></div>'+
+    '<img src="z/church.webp" alt="لوجو كنيسة الشهيدة رفقة وأولادها الخمسة"></div>';
+}
+function zPrize(){
+  return '<div class="zcard zprize"><b>جوايز قيّمة للأوائل 🏆</b><span>كل جولة بتفرق، والترتيب بيتجمع لحد آخر إصحاح. العب كل أسبوع ومتسيبش جولة تفوتك.</span></div>';
+}
+
 /* ── الشاشة الرئيسية ── */
 function zHome(){
   placeEl.textContent = "مسابقة زكريا";
@@ -5118,11 +5137,11 @@ function zHome(){
     return '<button class="zbtn2" id="zt-'+t.id+'">'+t.t+'</button>';
   }).join("");
 
-  root.innerHTML = '<div class="zwrap">'+
+  root.innerHTML = '<div class="zwrap">'+zBrand()+
     '<div class="zhd"><div><b class="ztl">جوّه الحكاية</b><span class="zsm">مسابقة سفر زكريا — أهلاً يا '+esc((me.n||"").split(" ")[0])+'</span></div></div>'+
-    feat+
+    feat+zPrize()+
     '<div class="zstats"><div class="zcard zst"><span>نقطك</span><b>'+ar(tot)+'</b></div>'+
-      '<div class="zcard zst"><span>أسرتك</span><b>'+(ZFAM[me.fm]||"—")+'</b></div></div>'+
+      '<div class="zcard zst"><span>أسرتك</span><b>'+(me.fm==="x"?"بدون أسرة":(ZFAM[me.fm]||"—"))+'</b></div></div>'+
     '<h3 class="zh3">الجولات</h3>'+rows+
     '<p class="zsm" style="margin:6px 4px 14px">الجولة المقفولة تقدر تدوس عليها وتراجع إجاباتك.</p>'+
     '<div class="ztiles">'+tiles+'</div>'+installCard()+'</div>';
@@ -5143,9 +5162,9 @@ function zHome(){
 /* ── اختيار الأسرة (مرة واحدة) ── */
 function zFam(){
   placeEl.textContent = "أسرتك";
-  root.innerHTML = '<div class="zwrap"><div class="zcard" style="padding:20px">'+
+  root.innerHTML = '<div class="zwrap">'+zBrand()+'<div class="zcard" style="padding:20px">'+
     '<b class="zbig" style="font-size:26px">إنت في أنهي أسرة؟</b>'+
-    '<p class="zsm" style="margin:8px 0 16px">نقطك بتتحسب لأسرتك كمان. بتختارها مرة واحدة بس، فاتأكد قبل ما تدوس.</p>'+
+    '<p class="zsm" style="margin:8px 0 16px">نقطك بتتحسب لأسرتك كمان. لو إنت مش مسجّل في أسرة من الأسر التلاتة، اختار «مش مسجّل في أسرة» وهتلعب عادي وتدخل ترتيب الأفراد. بتختار مرة واحدة بس، فاتأكد قبل ما تدوس.</p>'+
     '<div class="zfams">'+Object.keys(ZFAM).map(function(k){
       return '<button class="zfam" data-f="'+k+'">'+ZFAM[k]+'</button>'; }).join("")+'</div>'+
     '<p class="lerr" id="zf-e">&nbsp;</p></div></div>';
@@ -5183,7 +5202,8 @@ function zIntro(){
       '<li>الإجابة الصح في أول ١٠ ثواني بـ١٠ نقط، وبعدها تقل نقطة كل ثانية.</li>'+
       '<li>محاولة واحدة بس، ومفيش رجوع لسؤال اتجاوب.</li>'+
       '<li><b>لو خرجت من الصفحة والسؤال مفتوح، السؤال يتحسب غلط.</b></li>'+
-      '<li>النتيجة والإجابات الصح بتظهر بعد ما الجولة تقفل.</li></ul></div>'+
+      '<li>النتيجة والإجابات الصح بتظهر بعد ما الجولة تقفل.</li>'+
+      '<li><b>فيه جوايز قيّمة للأوائل.</b></li></ul></div>'+
     '<p class="lerr" id="z-e">&nbsp;</p>'+
     '<button class="btn btn-go wide" id="z-b">'+(r && r.i ? "كمّل" : "يلا ابدأ")+'</button>'+
     '<p class="lskip"><button id="z-x">رجوع</button></p></div>';
@@ -5385,7 +5405,7 @@ function zBoard(){
     else body = ind.slice(0, 50).map(function(x, i){
       return '<div class="zrow'+(x.u===FB.uid?" zmine":"")+'"><b>'+ar(i+1)+'. '+esc(x.n)+' <small>'+(ZFAM[x.fm]&&x.fm!=="x"?ZFAM[x.fm]:"")+'</small></b><i>'+ar(x.p)+'</i></div>'; }).join("");
     var myI = ind.findIndex(function(x){ return x.u === FB.uid; });
-    root.innerHTML = '<div class="zwrap"><div class="zhd"><div><b class="ztl">لوحة النتايج</b>'+
+    root.innerHTML = '<div class="zwrap">'+zBrand()+'<div class="zhd"><div><b class="ztl">لوحة النتايج</b>'+
       (last?'<span class="zsm">بعد '+zName(last)+'</span>':'')+'</div></div>'+
       '<div class="ztabs"><button class="'+(tab==="fam"?"on":"")+'" data-t="fam">الأسر</button><button class="'+(tab==="ind"?"on":"")+'" data-t="ind">الأفراد</button></div>'+
       body+
