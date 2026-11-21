@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="جوّه الحكاية">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>جوّه الحكاية — Bible in a Game</title>
+<title>جوّه الحكاية — مسابقة سفر زكريا</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1096,6 +1096,83 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{
 .testbar button{background:#2a1a04;color:var(--gold-soft);border:0;border-radius:999px;
  padding:5px 14px;font-family:inherit;font-size:.76rem;cursor:pointer;touch-action:manipulation}
 body:has(.testbar){padding-bottom:46px}
+/* ═══ موسم زكريا ═══ */
+.zwrap{max-width:560px;margin:0 auto;padding:10px 2px 40px;position:relative}
+.zhd{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 14px}
+.ztl{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:30px;color:var(--gold-soft);line-height:1.1}
+.zsm{display:block;font-size:13px;color:var(--dim);line-height:1.6}
+.zcard{background:var(--panel);border:1px solid var(--edge);border-radius:20px;margin-bottom:12px;overflow:hidden}
+.zfeat{position:relative;min-height:250px;border-color:var(--line);display:flex;align-items:flex-end}
+.zintro{min-height:200px}
+.zart{position:absolute;inset:0;background-size:cover;background-position:center}
+.zart svg{position:absolute;inset:0;width:100%;height:100%}
+.zart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zscrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,25,.05) 0%,rgba(23,17,25,.55) 45%,rgba(23,17,25,.96) 100%)}
+.zfin{position:relative;padding:18px;width:100%}
+.zchip{display:inline-block;border:1px solid var(--line);color:var(--gold-soft);background:rgba(23,17,25,.6);border-radius:999px;padding:3px 10px;font-size:12px}
+.zbig{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:34px;color:var(--gold-soft);margin-top:8px;line-height:1.15}
+.zsub{margin:2px 0 0;font-size:15px;color:#f4ead6}
+.znote{margin:10px 0 14px;font-size:13px;color:#d8cbd6;line-height:1.75}
+.zstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zst{padding:12px 14px}
+.zst span{display:block;font-size:12px;color:var(--dim)}
+.zst b{font-size:21px}
+.zh3{font-size:14px;color:var(--dim);font-weight:400;margin:6px 4px 8px}
+.zrow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--edge);margin-bottom:8px;font-size:14px;color:var(--parchment);text-align:right;font-family:inherit}
+.zrow b{font-weight:600}
+.zrow i{font-style:normal;color:var(--gold-soft);font-size:13px;white-space:nowrap}
+.zrow small{color:var(--dim);font-weight:400}
+.zrow.zlock{opacity:.6}
+.zrow.zshut{cursor:pointer}
+.zrow.zmine{border-color:var(--gold);background:var(--gold-wash)}
+.ztiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.zbtn2{font-family:inherit;font-size:14px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--gold-soft);min-height:44px}
+.zfams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zfam{font-family:inherit;font-size:16px;min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);color:var(--parchment)}
+.zscene{padding:14px 16px;font-size:15px;line-height:1.8}
+.zrules{padding:14px 16px;font-size:14px;line-height:1.8}
+.zrules ul{margin:6px 0 0;padding-inline-start:18px}
+/* السؤال */
+.zq{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden;contain:paint}
+.zqhd{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:4px 2px 8px}
+.zqhd span{color:#fff;font-weight:700}
+.zbar{height:10px;border-radius:9px;background:var(--panel);overflow:hidden;margin:6px 0}
+.zbar i{display:block;height:10px;border-radius:9px;background:var(--gold);transition:background .3s}
+.zbar i.zlate{background:var(--ember)}
+.zstrip{position:relative;height:150px;border-radius:18px;overflow:hidden;border:1px solid var(--edge);margin:10px 0}
+.zqt{font-size:20px;font-weight:600;line-height:1.6;margin:14px 2px}
+.zopts{display:flex;flex-direction:column;gap:9px;position:relative;z-index:2}
+.zopt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;min-height:56px;border-radius:16px;background:var(--panel);border:1px solid var(--edge);font-family:inherit;font-size:16px;color:var(--parchment);text-align:right}
+.zopt span{width:22px;height:22px;border-radius:50%;border:1.8px solid var(--dim);flex:none}
+.zopt.zpick{border-color:var(--gold);background:var(--gold-wash)}
+.zopt.zpick span{background:var(--gold);border-color:var(--gold)}
+.zopt:disabled{opacity:.75}
+.zwm{position:absolute;top:-60px;bottom:-60px;left:-80px;right:-80px;pointer-events:none;z-index:3;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;gap:70px 40px;transform:rotate(-24deg);opacity:.07;font-size:15px;font-weight:600;overflow:hidden}
+/* المراجعة */
+.zrv{padding:14px}
+.zrvh{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;line-height:1.6}
+.zok{color:var(--ok);font-weight:700;white-space:nowrap}
+.zno{color:var(--dim);white-space:nowrap}
+.zro{padding:8px 12px;border-radius:10px;margin:4px 0;font-size:14px;border:1px solid var(--edge-2)}
+.zro.zrok{border-color:var(--ok);background:rgba(109,156,86,.15)}
+.zro.zrno{border-color:var(--no);background:rgba(176,68,52,.12)}
+.zro small{color:var(--dim)}
+.zx{font-size:13px;color:var(--parchment-2);margin-top:8px;line-height:1.7}
+/* لوحة النتايج */
+.ztabs{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:4px;margin-bottom:14px}
+.ztabs button{font-family:inherit;height:42px;border-radius:999px;border:0;background:transparent;color:var(--parchment);font-size:15px}
+.ztabs button.on{background:var(--gold-fill);color:#1d1408;font-weight:700}
+.zfr{padding:14px}
+.zfrh{display:flex;justify-content:space-between;font-weight:700}
+.zfrh span{color:var(--gold-soft)}
+.zme{display:flex;justify-content:space-between;padding:14px;background:var(--parchment);color:var(--ink)}
+.zme span{display:block;font-size:12px}
+.zme b{font-size:20px}
+/* الإدارة */
+.zadr{padding:12px 14px;display:grid;gap:8px}
+.zadr small{color:var(--dim);font-weight:400}
+.zadr label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.zadr input{font-family:inherit;background:var(--panel-2);color:var(--parchment);border:1px solid var(--edge);border-radius:10px;padding:8px;min-height:40px}
 </style>
 </head>
 
@@ -1108,7 +1185,7 @@ body:has(.testbar){padding-bottom:46px}
 <div class="wrap">
   <div class="hud">
     <div class="hud-l">
-      <span class="hud-title">جوّه الحكاية <b class="ver">v١٤</b></span>
+      <span class="hud-title">جوّه الحكاية <b class="ver">v١٥</b></span>
       <span class="hud-place" id="place">مرقس — الأصحاح الأول</span>
     </div>
     <div class="hud-r">
@@ -4892,6 +4969,534 @@ function wireInstall(){
 }
 pwaInit();
 
+
+/* ═══════════════════════════════════════════════════════════════
+   موسم سفر زكريا — مسابقة اجتماع أبو سيفين للشباب
+   - الأسئلة مش موجودة في الملف ده خالص. بتتجاب من Firebase سؤال سؤال.
+   - الإجابة الصح متوصلش للموبايل غير بعد ما الجولة تقفل.
+   - النقط بتتحسب من وقت السيرفر: ١٠ لحد ١٠ ثواني، وبعدها تقل نقطة كل ثانية.
+   ═══════════════════════════════════════════════════════════════ */
+var ZFAM = { f1:"أسرة ١", f2:"أسرة ٢", f3:"أسرة ٣", x:"مش في أسرة من التلاتة" };
+var ZCH = ["1","2","3","4","5","6","7","8","9","10","11","12","13","14"];
+var ZSEC = 20;            /* ثواني كل سؤال */
+var ZGRACE = 2;           /* ثانيتين للنت قبل ما الوقت يتحسب */
+var ZIMG = { "1":"z/1.jpg","2":"z/2.jpg","3":"z/3.jpg","4":"z/4.jpg","5":"z/5.jpg","6":"z/6.jpg","7":"z/7.jpg",
+             "8":"z/8.jpg","9":"z/9.jpg","10":"z/10.jpg","11":"z/11.jpg","12":"z/12.jpg","13":"z/13.jpg","14":"z/14.jpg","t":"z/t.jpg" };
+var Z = { ok:0, cfg:{}, runs:{}, ph:"", skew:0, closed:{}, play:null };
+
+function zLive(){ return fbLive() && FB.db; }
+function zRid(ch){ return FB.uid + "_" + ch; }
+function zMe(){ return FB.players[FB.uid] || FB.me || {}; }
+function zState(ch){
+  var c = Z.cfg[ch];
+  if(!c || !c.o || !c.c) return "none";
+  var now = Date.now();
+  return now < ms(c.o) ? "soon" : (now > ms(c.c) ? "shut" : "open");
+}
+function zPts(a, k){
+  if(!a || a.c !== k) return { p:0, t:0 };
+  var e = Math.floor((ms(a.at) - ms(a.qt)) / 1000) - ZGRACE;
+  if(e < 0) e = 0;
+  if(e > ZSEC) return { p:0, t:0 };
+  return { p: e <= 10 ? 10 : (e >= 19 ? 1 : 20 - e), t:e };
+}
+function zArt(ch){
+  var u = ZIMG[ch];
+  return '<div class="zart"'+(u?' style="background-image:url(\''+u+'\')"':'')+'>'+
+    '<svg viewBox="0 0 354 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+    '<defs><linearGradient id="zsk'+ch+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14112b"/><stop offset="1" stop-color="#3a2a46"/></linearGradient></defs>'+
+    '<rect width="354" height="200" fill="url(#zsk'+ch+')"/>'+
+    '<g fill="#fff" opacity=".6"><circle cx="40" cy="30" r="1.2"/><circle cx="150" cy="22" r="1.4"/><circle cx="230" cy="45" r="1"/><circle cx="300" cy="28" r="1.3"/><circle cx="90" cy="64" r="1"/></g>'+
+    '<path d="M270 40a22 22 0 1 0 14 38a18 18 0 1 1 -14 -38z" fill="#f0cf8c" opacity=".8"/>'+
+    '<path d="M0 160 Q90 135 180 150 T354 145 V200 H0Z" fill="#1b1622"/></svg>'+
+    (u?'<img alt="" src="'+u+'" onerror="this.remove()">':'')+'</div>';
+}
+function zDate(t){ return fmtDay(t) + " الساعة " + zClock(t); }
+function zClock(t){
+  var d = new Date(t), h = d.getHours(), m = d.getMinutes();
+  if(h===23 && m===59) return "١٢ بالليل";
+  var p = h < 12 ? "الصبح" : (h < 17 ? "الضهر" : "بالليل"); var hh = h % 12 || 12;
+  return ar(hh) + (m ? ":" + ar(String(m).padStart(2,"0")) : "") + " " + p;
+}
+function zTitle(ch){ var c = Z.cfg[ch] || {}; return c.t || (ch==="t" ? "جولة تجريبية" : "زكريا " + ar(ch)); }
+function zName(ch){ return ch==="t" ? "الجولة التجريبية" : "زكريا " + ar(ch); }
+
+/* ── تحميل: المواعيد + محاولاتي + اللاعبين ── */
+function zLoad(cb){
+  if(!zLive()){ Z.ok = 1; cb && cb(); return; }
+  Promise.all([
+    FB.db.collection("gcfg").doc("zseason").get(),
+    FB.db.collection("zruns").get(),
+    FB.db.collection("gplayers").get(),
+    FB.db.collection("gpriv").doc(FB.uid).get().catch(function(){ return null; })
+  ]).then(function(r){
+    Z.cfg = (r[0].exists && r[0].data().ch) || {};
+    Z.runs = {}; r[1].forEach(function(d){ Z.runs[d.id] = d.data(); });
+    FB.players = {}; r[2].forEach(function(d){ FB.players[d.id] = d.data(); });
+    FB.me = FB.players[FB.uid] || FB.me;
+    Z.ph = (r[3] && r[3].exists && r[3].data().ph) || "";
+    Z.ok = 1; cb && cb();
+  }).catch(function(e){ Z.ok = 1; Z.err = (e && e.code) || "net"; cb && cb(); });
+}
+
+/* ── الجولات المقفولة: الإجابات الصح + اختيارات الكل (للترتيب والمراجعة) ── */
+function zLoadClosed(ch, cb){
+  if(Z.closed[ch]){ cb && cb(Z.closed[ch]); return; }
+  Promise.all([
+    FB.db.collection("zk").doc(ch).collection("k").get(),
+    FB.db.collection("zans").doc(ch).collection("a").get()
+  ]).then(function(r){
+    var k = {}, a = {};
+    r[0].forEach(function(d){ k[d.id] = d.data(); });
+    r[1].forEach(function(d){ a[d.id] = d.data(); });
+    Z.closed[ch] = { k:k, a:a }; cb && cb(Z.closed[ch]);
+  }).catch(function(){ cb && cb(null); });
+}
+function zScoreOf(uid, ch){
+  var C = Z.closed[ch]; if(!C) return null;
+  var p = 0, t = 0, any = 0, q = (Z.cfg[ch] || {}).q || 8;
+  for(var n = 1; n <= q; n++){
+    var a = C.a[uid + "_" + n], k = C.k[String(n)];
+    if(a) any = 1;
+    if(a && k){ var s = zPts(a, k.k); p += s.p; t += s.t; }
+  }
+  return any ? { p:p, t:t } : null;
+}
+function zClosedList(){ return ZCH.filter(function(ch){ return zState(ch) === "shut"; }); }
+function zLoadAllClosed(cb){
+  var L = zClosedList(), n = L.length;
+  if(!n){ cb && cb(); return; }
+  L.forEach(function(ch){ zLoadClosed(ch, function(){ if(--n === 0) cb && cb(); }); });
+}
+
+/* ── الشاشة الرئيسية ── */
+function zHome(){
+  placeEl.textContent = "مسابقة زكريا";
+  if(!Z.ok){ root.innerHTML = '<div class="zwrap"><p class="hint">بيحمّل…</p></div>'; zLoad(zHome); return; }
+  var me = zMe();
+  if(zLive() && !me.fm){ return zFam(); }
+
+  var list = ["t"].concat(ZCH).filter(function(ch){ return ch !== "t" || zState("t") === "open"; });
+  var cur = list.filter(function(ch){ return zState(ch) === "open"; })[0]
+         || ZCH.filter(function(ch){ return zState(ch) === "soon"; })[0];
+  var feat = "";
+  if(!Object.keys(Z.cfg).length){
+    feat = '<div class="zcard zfeat"><div class="zfin"><b class="zbig">المسابقة لسه مبدأتش</b>'+
+           '<p>المواعيد هتنزل قريب.</p></div></div>';
+  } else if(cur){
+    var c = Z.cfg[cur], s = zState(cur), r = Z.runs[zRid(cur)];
+    var btn = "", note = "";
+    if(s === "soon"){ note = "بتفتح " + zDate(ms(c.o)); }
+    else if(r && r.done){ note = "خلصتها ✓ النتيجة والإجابات الصح هتظهر بعد ما تقفل"; }
+    else { btn = '<button class="btn btn-go wide" id="z-go">'+(r && r.i ? "كمّل من سؤال "+ar(r.i+1) : "ادخل الحكاية")+'</button>';
+           note = ar(c.q||8) + " أسئلة — " + ar(ZSEC) + " ثانية لكل سؤال — محاولة واحدة<br>بتقفل " + zDate(ms(c.c)); }
+    feat = '<div class="zcard zfeat">'+zArt(cur)+'<div class="zscrim"></div><div class="zfin">'+
+      '<span class="zchip">'+(s==="open"?"مفتوحة دلوقتي":"الجولة الجاية")+'</span>'+
+      '<b class="zbig">'+zName(cur)+'</b><p class="zsub">'+esc(zTitle(cur))+'</p>'+
+      '<p class="znote">'+note+'</p>'+btn+'</div></div>';
+  } else {
+    feat = '<div class="zcard zfeat"><div class="zfin"><b class="zbig">خلصت الجولات</b><p>شوف لوحة النتايج.</p></div></div>';
+  }
+
+  var shown = (Z.cfg.t && (zState("t") === "open" || Z.runs[zRid("t")])) ? ["t"].concat(ZCH) : ZCH;
+  var rows = shown.map(function(ch){
+    var s = zState(ch), c = Z.cfg[ch] || {}, r = Z.runs[zRid(ch)], right = "";
+    if(s === "soon") right = "بتفتح " + fmtDay(ms(c.o));
+    else if(s === "open") right = r && r.done ? "خلصتها ✓" : "مفتوحة";
+    else if(s === "shut"){ var sc = zScoreOf(FB.uid, ch); right = sc ? ar(sc.p) + " نقطة" : (Z.closed[ch] ? "ملعبتهاش" : "…");
+      if(!Z.closed[ch]) zLoadClosed(ch, function(){ if(st.screen === "menu" && !Z.play) zHome(); }); }
+    else right = "—";
+    return '<button class="zrow'+(s==="shut"?" zshut":"")+(s==="soon"||s==="none"?" zlock":"")+'" data-ch="'+ch+'"'+(s==="shut"?"":" disabled")+'>'+
+      '<b>'+zName(ch)+(c.t?' — '+esc(c.t):'')+'</b><i>'+right+'</i></button>';
+  }).join("");
+
+  var TL = zClosedList(); if(!TL.length && zState("t") === "shut") TL = ["t"];
+  var tot = 0; TL.forEach(function(ch){ var sc = zScoreOf(FB.uid, ch); if(sc) tot += sc.p; });
+  var tiles = [
+    {id:"bd", t:"لوحة النتايج"}, {id:"pf", t:"الإعدادات"}, {id:"out", t:"خروج"}
+  ].concat(isAdmin() ? [{id:"ad", t:"إدارة المسابقة"}] : []).map(function(t){
+    return '<button class="zbtn2" id="zt-'+t.id+'">'+t.t+'</button>';
+  }).join("");
+
+  root.innerHTML = '<div class="zwrap">'+
+    '<div class="zhd"><div><b class="ztl">جوّه الحكاية</b><span class="zsm">مسابقة سفر زكريا — أهلاً يا '+esc((me.n||"").split(" ")[0])+'</span></div></div>'+
+    feat+
+    '<div class="zstats"><div class="zcard zst"><span>نقطك</span><b>'+ar(tot)+'</b></div>'+
+      '<div class="zcard zst"><span>أسرتك</span><b>'+(ZFAM[me.fm]||"—")+'</b></div></div>'+
+    '<h3 class="zh3">الجولات</h3>'+rows+
+    '<p class="zsm" style="margin:6px 4px 14px">الجولة المقفولة تقدر تدوس عليها وتراجع إجاباتك.</p>'+
+    '<div class="ztiles">'+tiles+'</div>'+installCard()+'</div>';
+
+  var g = document.getElementById("z-go");
+  if(g) g.onclick = function(){ snd("tap"); zStart(cur); };
+  root.querySelectorAll(".zrow.zshut").forEach(function(b){ b.onclick = function(){ snd("tap"); zReview(b.dataset.ch); }; });
+  document.getElementById("zt-bd").onclick = function(){ snd("tap"); go("board"); };
+  document.getElementById("zt-pf").onclick = function(){ snd("tap"); go("prefs"); };
+  document.getElementById("zt-out").onclick = function(){ snd("tap"); Z.ok = 0; logout(); };
+  var ad = document.getElementById("zt-ad"); if(ad) ad.onclick = function(){ snd("tap"); go("admin"); };
+  wireInstall();
+  /* النقط بتاعة الجولات المقفولة بتيجي بعد الرسم */
+  var need = zClosedList().filter(function(ch){ return !Z.closed[ch]; });
+  if(need.length) zLoadAllClosed(function(){ if(st.screen === "menu") zHome(); });
+}
+
+/* ── اختيار الأسرة (مرة واحدة) ── */
+function zFam(){
+  placeEl.textContent = "أسرتك";
+  root.innerHTML = '<div class="zwrap"><div class="zcard" style="padding:20px">'+
+    '<b class="zbig" style="font-size:26px">إنت في أنهي أسرة؟</b>'+
+    '<p class="zsm" style="margin:8px 0 16px">نقطك بتتحسب لأسرتك كمان. بتختارها مرة واحدة بس، فاتأكد قبل ما تدوس.</p>'+
+    '<div class="zfams">'+Object.keys(ZFAM).map(function(k){
+      return '<button class="zfam" data-f="'+k+'">'+ZFAM[k]+'</button>'; }).join("")+'</div>'+
+    '<p class="lerr" id="zf-e">&nbsp;</p></div></div>';
+  root.querySelectorAll(".zfam").forEach(function(b){
+    b.onclick = function(){
+      if(!confirm("هتختار «"+ZFAM[b.dataset.f]+"» ومش هتقدر تغيّرها. متأكد؟")) return;
+      b.disabled = true;
+      FB.db.collection("gplayers").doc(FB.uid).update({ fm:b.dataset.f }).then(function(){
+        var me = zMe(); me.fm = b.dataset.f; FB.players[FB.uid] = me; FB.me = me; zHome();
+      }).catch(function(){ b.disabled = false; document.getElementById("zf-e").textContent = "مش بيحفظ. النت؟"; });
+    };
+  });
+}
+
+/* ═══ اللعب ═══ */
+function zStart(ch){
+  st.screen = "zplay"; save();
+  Z.play = { ch:ch, phase:"intro" };
+  zPlay();
+}
+function zPlay(){
+  var P = Z.play; if(!P){ go("menu"); return; }
+  if(P.phase === "intro") return zIntro();
+  if(P.phase === "end") return zEnd();
+}
+function zIntro(){
+  var P = Z.play, c = Z.cfg[P.ch] || {}, r = Z.runs[zRid(P.ch)];
+  placeEl.textContent = zName(P.ch);
+  root.innerHTML = '<div class="zwrap">'+
+    '<div class="zcard zfeat zintro">'+zArt(P.ch)+'<div class="zscrim"></div><div class="zfin">'+
+      '<b class="zbig">'+zName(P.ch)+'</b><p class="zsub">'+esc(zTitle(P.ch))+'</p></div></div>'+
+    (c.d ? '<div class="zcard zscene">'+esc(c.d)+'</div>' : '')+
+    '<div class="zcard zrules"><b>قبل ما تبدأ</b><ul>'+
+      '<li>'+ar(c.q||8)+' أسئلة، ولكل سؤال '+ar(ZSEC)+' ثانية.</li>'+
+      '<li>الإجابة الصح في أول ١٠ ثواني بـ١٠ نقط، وبعدها تقل نقطة كل ثانية.</li>'+
+      '<li>محاولة واحدة بس، ومفيش رجوع لسؤال اتجاوب.</li>'+
+      '<li><b>لو خرجت من الصفحة والسؤال مفتوح، السؤال يتحسب غلط.</b></li>'+
+      '<li>النتيجة والإجابات الصح بتظهر بعد ما الجولة تقفل.</li></ul></div>'+
+    '<p class="lerr" id="z-e">&nbsp;</p>'+
+    '<button class="btn btn-go wide" id="z-b">'+(r && r.i ? "كمّل" : "يلا ابدأ")+'</button>'+
+    '<p class="lskip"><button id="z-x">رجوع</button></p></div>';
+  document.getElementById("z-x").onclick = function(){ snd("tap"); Z.play = null; go("menu"); };
+  document.getElementById("z-b").onclick = function(){
+    var b = this; b.disabled = true; b.textContent = "لحظة…";
+    zEnsureRun(P.ch, function(){ zNextQ(); }, function(m){ b.disabled = false; b.textContent = "يلا ابدأ"; zErr(m); });
+  };
+}
+function zErr(m){ var e = document.getElementById("z-e"); if(e) e.textContent = m; snd("no"); }
+function zEnsureRun(ch, ok, bad){
+  var id = zRid(ch), ref = FB.db.collection("zruns").doc(id);
+  ref.get().then(function(d){
+    if(d.exists){ Z.runs[id] = d.data(); ok(); return; }
+    return ref.set({ u:FB.uid, ch:ch, i:0, cur:0, done:false, at:sv(), qt:sv() })
+      .then(function(){ return ref.get(); })
+      .then(function(d2){ Z.runs[id] = d2.data(); ok(); });
+  }).catch(function(e){
+    bad(e && e.code === "permission-denied" ? "الجولة دي مقفولة دلوقتي." : "مفيش نت. جرّب تاني.");
+  });
+}
+
+/* افتح السؤال اللي عليه الدور — أو كمّل سؤال كان مفتوح */
+function zNextQ(){
+  var P = Z.play, id = zRid(P.ch), ref = FB.db.collection("zruns").doc(id), r = Z.runs[id];
+  var q = (Z.cfg[P.ch] || {}).q || 8;
+  if(r.done || r.i >= q){ P.phase = "end"; return zEnd(); }
+  zBusy("بيجهّز السؤال…");
+  var step = (r.cur > r.i)
+    ? Promise.resolve()                                   /* سؤال مفتوح من قبل كده */
+    : ref.update({ cur:r.i + 1, qt:sv() });
+  step.then(function(){ return ref.get(); }).then(function(d){
+    r = Z.runs[id] = d.data();
+    var n = r.cur, qt = ms(r.qt);
+    if(!P.skewed){ P.skewed = 1; Z.skew = Date.now() - qt; if(Math.abs(Z.skew) > 3600000) Z.skew = 0; }
+    var left = ZSEC + ZGRACE - (Date.now() - Z.skew - qt) / 1000;
+    if(left <= 0){ return zSend(-1, true); }           /* الوقت خلص وهو بره */
+    return FB.db.collection("zq").doc(P.ch).collection("q").doc(String(n)).get().then(function(qd){
+      if(!qd.exists) throw { code:"missing" };
+      zShowQ(n, qd.data(), Math.min(ZSEC, left));
+    });
+  }).catch(function(e){
+    zFail(e && e.code === "permission-denied" ? "الجولة قفلت." : (e && e.code === "missing" ? "السؤال مش موجود — كلّم الخادم." : "مفيش نت. دوس كمّل."));
+  });
+}
+function zBusy(t){
+  root.innerHTML = '<div class="zwrap"><div class="zcard" style="padding:40px 20px;text-align:center"><p class="hint">'+t+'</p></div></div>';
+}
+function zFail(m){
+  root.innerHTML = '<div class="zwrap"><div class="zcard" style="padding:24px;text-align:center">'+
+    '<p style="margin:0 0 14px">'+m+'</p><button class="btn btn-go wide" id="z-r">كمّل</button>'+
+    '<p class="lskip"><button id="z-h">الرئيسية</button></p></div></div>';
+  document.getElementById("z-r").onclick = function(){ zNextQ(); };
+  document.getElementById("z-h").onclick = function(){ Z.play = null; go("menu"); };
+}
+
+/* ترتيب الاختيارات ثابت لكل لاعب في كل سؤال، ومختلف من لاعب للتاني */
+function zOrder(seed){
+  var h = 2166136261; for(var i = 0; i < seed.length; i++){ h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+  var a = [0,1,2,3];
+  for(var j = 3; j > 0; j--){ h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; var x = h % (j + 1), t = a[j]; a[j] = a[x]; a[x] = t; }
+  return a;
+}
+function zMark(){
+  var me = zMe(), t = esc((me.n || "") + (Z.ph ? " — " + Z.ph : "")), s = "";
+  for(var i = 0; i < 14; i++) s += "<span>" + t + "</span>";
+  return '<div class="zwm" aria-hidden="true">'+s+'</div>';
+}
+function zShowQ(n, Q, left){
+  var P = Z.play, q = (Z.cfg[P.ch] || {}).q || 8, ord = zOrder(FB.uid + "|" + P.ch + "|" + n);
+  P.n = n; P.live = 1; P.sent = 0;
+  placeEl.textContent = zName(P.ch);
+  root.innerHTML = '<div class="zwrap zq">'+zMark()+
+    '<div class="zqhd"><b>سؤال '+ar(n)+' من '+ar(q)+'</b><span id="z-s">'+ar(Math.ceil(left))+' ثانية</span></div>'+
+    '<div class="zbar"><i id="z-bar"></i></div>'+
+    '<div class="zstrip">'+zArt(P.ch)+'</div>'+
+    '<p class="zqt">'+esc(Q.q)+'</p>'+
+    '<div class="zopts">'+ord.map(function(o){
+      return '<button class="zopt" data-o="'+o+'"><span></span>'+esc(Q.o[o])+'</button>'; }).join("")+'</div>'+
+    '<p class="zsm" style="text-align:center;margin-top:10px">متخرجش من الصفحة — السؤال هيتحسب غلط</p></div>';
+  root.querySelectorAll(".zopt").forEach(function(b){
+    b.onclick = function(){
+      if(!P.live) return; snd("tap");
+      root.querySelectorAll(".zopt").forEach(function(x){ x.disabled = true; });
+      b.classList.add("zpick");
+      zSend(+b.dataset.o, false);
+    };
+  });
+  var end = Date.now() + left * 1000, total = ZSEC * 1000;
+  (function tick(){
+    if(!P.live || P.n !== n) return;
+    var ms2 = end - Date.now(), bar = document.getElementById("z-bar"), lab = document.getElementById("z-s");
+    if(!bar) return;
+    bar.style.width = Math.max(0, ms2 / total * 100) + "%";
+    lab.textContent = ar(Math.max(0, Math.ceil(ms2 / 1000))) + " ثانية";
+    if(ms2 <= 10000) bar.classList.add("zlate");
+    if(ms2 <= 0){ zSend(-1, true); return; }
+    requestAnimationFrame(tick);
+  })();
+}
+/* إجابة واحدة = كتابة واحدة: الاختيار + تقدّم المحاولة مع بعض */
+function zSend(c, timeout){
+  var P = Z.play; if(!P || P.sent) return; P.sent = 1; P.live = 0;
+  var id = zRid(P.ch), r = Z.runs[id], n = r.cur, q = (Z.cfg[P.ch] || {}).q || 8, last = (n >= q);
+  var b = FB.db.batch();
+  b.set(FB.db.collection("zans").doc(P.ch).collection("a").doc(FB.uid + "_" + n),
+        { u:FB.uid, n:n, c:c, qt:r.qt, at:sv() });
+  var u = { i:n }; if(last){ u.done = true; u.fat = sv(); }
+  b.update(FB.db.collection("zruns").doc(id), u);
+  var tries = 0;
+  (function go2(){
+    b.commit().then(function(){
+      r.i = n; if(last) r.done = true;
+      if(timeout && document.getElementById("z-s")) document.getElementById("z-s").textContent = "الوقت خلص";
+      setTimeout(function(){ if(last){ P.phase = "end"; zEnd(); } else zNextQ(); }, timeout ? 700 : 250);
+    }).catch(function(e){
+      if(e && e.code !== "permission-denied" && tries++ < 3){ setTimeout(go2, 1500); return; }
+      P.sent = 0;
+      FB.db.collection("zruns").doc(id).get().then(function(d){ Z.runs[id] = d.data(); zFail("الإجابة متسجلتش. دوس كمّل."); })
+        .catch(function(){ zFail("مفيش نت. دوس كمّل."); });
+    });
+  })();
+}
+/* الخروج من الصفحة والسؤال مفتوح = غلط */
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden && Z.play && Z.play.live && st.screen === "zplay") zSend(-1, true);
+});
+window.addEventListener("pagehide", function(){
+  if(Z.play && Z.play.live && st.screen === "zplay") zSend(-1, true);
+});
+function zEnd(){
+  var P = Z.play, c = Z.cfg[P.ch] || {};
+  placeEl.textContent = zName(P.ch);
+  root.innerHTML = '<div class="zwrap"><div class="zcard zfeat">'+zArt(P.ch)+'<div class="zscrim"></div><div class="zfin">'+
+    '<span class="zchip">خلصت ✓</span><b class="zbig">إجاباتك اتسجلت</b>'+
+    '<p class="znote">النتيجة والإجابات الصح هتظهر بعد ما الجولة تقفل'+(c.c?' '+zDate(ms(c.c)):'')+'.</p></div></div>'+
+    '<button class="btn btn-go wide" id="z-h">الرئيسية</button></div>';
+  document.getElementById("z-h").onclick = function(){ snd("tap"); Z.play = null; Z.ok = 0; go("menu"); };
+}
+
+/* ═══ مراجعة جولة مقفولة ═══ */
+function zReview(ch){
+  placeEl.textContent = "مراجعة " + zName(ch);
+  zBusy("بيجيب الجولة…");
+  zLoadClosed(ch, function(C){
+    if(!C){ zFail("مش قادر أجيب الجولة."); return; }
+    FB.db.collection("zq").doc(ch).collection("q").get().then(function(qs){
+      var Q = {}; qs.forEach(function(d){ Q[d.id] = d.data(); });
+      var q = (Z.cfg[ch] || {}).q || 8, h = "", tot = 0;
+      for(var n = 1; n <= q; n++){
+        var x = Q[String(n)], k = C.k[String(n)], a = C.a[FB.uid + "_" + n];
+        if(!x || !k) continue;
+        var s = zPts(a, k.k); tot += s.p;
+        var mine = a ? a.c : null;
+        h += '<div class="zcard zrv"><div class="zrvh"><b>'+ar(n)+'. '+esc(x.q)+'</b><span class="'+(s.p?"zok":"zno")+'">'+(s.p?"+"+ar(s.p):"٠")+'</span></div>'+
+          x.o.map(function(o, i){
+            return '<div class="zro'+(i===k.k?" zrok":"")+(i===mine&&i!==k.k?" zrno":"")+'">'+esc(o)+(i===mine?' <small>← اختيارك</small>':'')+'</div>'; }).join("")+
+          (mine === -1 ? '<div class="zsm">الوقت خلص أو خرجت من الصفحة</div>' : '')+
+          (mine === null ? '<div class="zsm">ملعبتش السؤال ده</div>' : '')+
+          '<div class="zx">'+esc(k.x||"")+(k.r?' <i>('+esc(k.r)+')</i>':'')+'</div></div>';
+      }
+      root.innerHTML = '<div class="zwrap"><div class="zhd"><div><b class="ztl">'+zName(ch)+'</b><span class="zsm">نقطك في الجولة دي: '+ar(tot)+'</span></div></div>'+
+        h+'<button class="btn btn-go wide" id="z-h">رجوع</button></div>';
+      document.getElementById("z-h").onclick = function(){ snd("tap"); go("menu"); };
+    }).catch(function(){ zFail("مش قادر أجيب الأسئلة."); });
+  });
+}
+
+/* ═══ لوحة النتايج ═══ */
+function zBoard(){
+  placeEl.textContent = "لوحة النتايج";
+  if(!Z.ok){ zBusy("بيحمّل…"); zLoad(zBoard); return; }
+  zBusy("بيحسب النتايج…");
+  var pre = (zState("t") === "shut") ? function(f){ zLoadClosed("t", function(){ zLoadAllClosed(f); }); } : zLoadAllClosed;
+  pre(function(){
+    var L = zClosedList(), tab = Z.tab || "fam";
+    if(!L.length && zState("t") === "shut" && Z.closed.t) L = ["t"];   /* يوم التجربة */
+    var ppl = Object.keys(FB.players).map(function(u){
+      var p = FB.players[u], tot = 0, tm = 0, n = 0;
+      L.forEach(function(ch){ var s = zScoreOf(u, ch); if(s){ tot += s.p; tm += s.t; n++; } });
+      return { u:u, n:p.n || "لاعب", fm:p.fm || "", p:tot, t:tm, played:n };
+    });
+    var ind = ppl.filter(function(x){ return x.played; }).sort(function(a, b){ return b.p - a.p || a.t - b.t; });
+    var last = L[L.length - 1];
+    var fams = ["f1","f2","f3"].map(function(f){
+      var m = ppl.filter(function(x){ return x.fm === f; });
+      var sum = m.reduce(function(s, x){ return s + x.p; }, 0);
+      var pl = last ? m.filter(function(x){ return zScoreOf(x.u, last); }).length : 0;
+      return { f:f, m:m.length, avg: m.length ? Math.round(sum / m.length * 10) / 10 : 0, pl:pl };
+    }).sort(function(a, b){ return b.avg - a.avg; });
+    var top = Math.max(1, fams[0].avg);
+    var body;
+    if(!L.length) body = '<div class="zcard" style="padding:20px">لسه مفيش جولة قفلت. الترتيب بيظهر بعد ما أول جولة تقفل.</div>';
+    else if(tab === "fam") body = fams.map(function(f, i){
+      return '<div class="zcard zfr"><div class="zfrh"><b>'+ar(i+1)+' — '+ZFAM[f.f]+'</b><span>'+ar(f.avg)+' نقطة للفرد</span></div>'+
+        '<div class="zbar"><i style="width:'+(f.avg / top * 100)+'%"></i></div>'+
+        '<span class="zsm">'+ar(f.pl)+' من '+ar(f.m)+' لعبوا '+zName(last)+'</span></div>'; }).join("")+
+      '<p class="zsm" style="margin:6px 4px">الترتيب بمتوسط نقط الفرد. الجولة المفتوحة بتدخل بعد ما تقفل.</p>';
+    else body = ind.slice(0, 50).map(function(x, i){
+      return '<div class="zrow'+(x.u===FB.uid?" zmine":"")+'"><b>'+ar(i+1)+'. '+esc(x.n)+' <small>'+(ZFAM[x.fm]&&x.fm!=="x"?ZFAM[x.fm]:"")+'</small></b><i>'+ar(x.p)+'</i></div>'; }).join("");
+    var myI = ind.findIndex(function(x){ return x.u === FB.uid; });
+    root.innerHTML = '<div class="zwrap"><div class="zhd"><div><b class="ztl">لوحة النتايج</b>'+
+      (last?'<span class="zsm">بعد '+zName(last)+'</span>':'')+'</div></div>'+
+      '<div class="ztabs"><button class="'+(tab==="fam"?"on":"")+'" data-t="fam">الأسر</button><button class="'+(tab==="ind"?"on":"")+'" data-t="ind">الأفراد</button></div>'+
+      body+
+      (myI >= 0 ? '<div class="zcard zme"><div><span>ترتيبك</span><b>الـ '+ar(myI+1)+' من '+ar(ind.length)+'</b></div><div><span>نقطك</span><b>'+ar(ind[myI].p)+'</b></div></div>' : '')+
+      '<button class="btn btn-go wide" id="z-h" style="margin-top:12px">رجوع</button></div>';
+    root.querySelectorAll(".ztabs button").forEach(function(b){ b.onclick = function(){ Z.tab = b.dataset.t; zBoard(); }; });
+    document.getElementById("z-h").onclick = function(){ snd("tap"); go("menu"); };
+  });
+}
+
+/* ═══ الإدارة — ليك إنت بس ═══ */
+function zDefaultSchedule(){
+  /* مصر من ديسمبر لمارس على توقيت +٢ */
+  function at(y, m, d, h, mi, s){ return new Date(Date.UTC(y, m - 1, d, h - 2, mi, s || 0)); }
+  var S = { "1":{ o:at(2026,12,1,18,0), c:at(2026,12,5,23,59,59) } };
+  for(var n = 2; n <= 14; n++){
+    var o = at(2026,12,6,21,0); o.setUTCDate(o.getUTCDate() + 7 * (n - 2));
+    var c = at(2026,12,12,23,59,59); c.setUTCDate(c.getUTCDate() + 7 * (n - 2));
+    S[String(n)] = { o:o, c:c };
+  }
+  return S;
+}
+function zAdmin(){
+  placeEl.textContent = "إدارة المسابقة";
+  if(!isAdmin()){ go("menu"); return; }
+  if(!Z.ok){ zBusy("بيحمّل…"); zLoad(zAdmin); return; }
+  function dt(t){ if(!t) return ""; var d = new Date(ms(t)); d = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); }
+  var rows = ["t"].concat(ZCH).map(function(ch){
+    var c = Z.cfg[ch] || {}, played = 0, done = 0;
+    Object.keys(Z.runs).forEach(function(k){ var r = Z.runs[k]; if(r.ch === ch){ played++; if(r.done) done++; } });
+    return '<div class="zcard zadr"><b>'+zName(ch)+' <small>'+(c.q ? ar(c.q)+" أسئلة" : "مفيش أسئلة")+' — '+ar(done)+' خلصوا من '+ar(played)+'</small></b>'+
+      '<label>بتفتح<input type="datetime-local" data-ch="'+ch+'" data-k="o" value="'+dt(c.o)+'"></label>'+
+      '<label>بتقفل<input type="datetime-local" data-ch="'+ch+'" data-k="c" value="'+dt(c.c)+'"></label></div>';
+  }).join("");
+  root.innerHTML = '<div class="zwrap"><div class="zhd"><div><b class="ztl">إدارة المسابقة</b><span class="zsm">إنت بس اللي شايف الصفحة دي</span></div></div>'+
+    '<div class="zcard" style="padding:16px"><b>١. ارفع بنك الأسئلة</b>'+
+      '<p class="zsm">اختار ملف zechariah-bank.json. الأسئلة بتتحفظ في Firebase، ومش بتتحط في GitHub.</p>'+
+      '<input type="file" id="za-f" accept=".json,application/json"><p class="lerr" id="za-fe">&nbsp;</p></div>'+
+    '<div class="zcard" style="padding:16px"><b>٢. المواعيد</b>'+
+      '<p class="zsm">المواعيد بتوقيت موبايلك. «المواعيد المتفق عليها» بتحط زكريا ١ من الثلاثاء ١ ديسمبر ٦ المسا، وبعدها كل جولة من الأحد ٩ بالليل للسبت ١٢ بالليل.</p>'+
+      '<button class="zbtn2" id="za-def">المواعيد المتفق عليها</button> <button class="zbtn2" id="za-test">افتح الجولة التجريبية ساعتين</button></div>'+
+    rows+'<p class="lerr" id="za-e">&nbsp;</p>'+
+    '<button class="btn btn-go wide" id="za-save">احفظ المواعيد</button>'+
+    '<p class="lskip"><button id="z-h">رجوع</button></p></div>';
+  var E = document.getElementById("za-e");
+  document.getElementById("z-h").onclick = function(){ go("menu"); };
+  document.getElementById("za-def").onclick = function(){
+    var S = zDefaultSchedule();
+    root.querySelectorAll("input[data-ch]").forEach(function(i){ var s = S[i.dataset.ch]; if(s) i.value = dt(s[i.dataset.k]); });
+    E.textContent = "اتحطت — دوس «احفظ المواعيد».";
+  };
+  document.getElementById("za-test").onclick = function(){
+    var o = root.querySelector('input[data-ch="t"][data-k="o"]'), c = root.querySelector('input[data-ch="t"][data-k="c"]');
+    o.value = dt(new Date(Date.now() - 60000)); c.value = dt(new Date(Date.now() + 2 * 3600000));
+    E.textContent = "دوس «احفظ المواعيد» عشان تفتح.";
+  };
+  document.getElementById("za-save").onclick = function(){
+    var b = this, ch = {};
+    Object.keys(Z.cfg).forEach(function(k){ ch[k] = Object.assign({}, Z.cfg[k]); });
+    var bad = 0;
+    root.querySelectorAll("input[data-ch]").forEach(function(i){
+      var k = i.dataset.ch; ch[k] = ch[k] || {};
+      if(i.value) ch[k][i.dataset.k] = firebase.firestore.Timestamp.fromDate(new Date(i.value)); else delete ch[k][i.dataset.k];
+    });
+    Object.keys(ch).forEach(function(k){ var c = ch[k]; if(c.o && c.c && ms(c.c) <= ms(c.o)) bad++; if((c.o || c.c) && !c.q) bad += 100; });
+    if(bad >= 100){ E.textContent = "ارفع بنك الأسئلة الأول."; return; }
+    if(bad){ E.textContent = "فيه جولة ميعاد قفلها قبل فتحها."; return; }
+    b.disabled = true; b.textContent = "بيحفظ…";
+    FB.db.collection("gcfg").doc("zseason").set({ ch:ch }).then(function(){
+      Z.cfg = ch; b.disabled = false; b.textContent = "احفظ المواعيد"; E.textContent = "اتحفظت ✓"; snd("win");
+    }).catch(function(e){ b.disabled = false; b.textContent = "احفظ المواعيد"; E.textContent = e && e.code === "permission-denied" ? "Firebase رفض — اتأكد إنك عملت Publish للقواعد الجديدة." : "مش بيحفظ. النت؟"; });
+  };
+  document.getElementById("za-f").onchange = function(){
+    var f = this.files[0], FE = document.getElementById("za-fe"); if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var B; try{ B = JSON.parse(rd.result); }catch(e){ FE.textContent = "الملف ده مش ملف الأسئلة."; return; }
+      if(!B || !B.ch){ FE.textContent = "الملف ده مش ملف الأسئلة."; return; }
+      var ops = [], cfg = {}; Object.keys(Z.cfg).forEach(function(k){ cfg[k] = Object.assign({}, Z.cfg[k]); });
+      Object.keys(B.ch).forEach(function(ch){
+        var C = B.ch[ch];
+        C.q.forEach(function(x, i){
+          var n = String(i + 1);
+          ops.push([FB.db.collection("zq").doc(ch).collection("q").doc(n), { q:x.q, o:x.o }]);
+          ops.push([FB.db.collection("zk").doc(ch).collection("k").doc(n), { k:x.k, x:x.x || "", r:x.r || "" }]);
+        });
+        cfg[ch] = cfg[ch] || {}; cfg[ch].q = C.q.length; cfg[ch].t = C.t || ""; cfg[ch].d = C.d || "";
+      });
+      FE.textContent = "بيرفع " + ar(ops.length / 2) + " سؤال…";
+      var chunks = []; for(var i = 0; i < ops.length; i += 400) chunks.push(ops.slice(i, i + 400));
+      chunks.reduce(function(p, ck){ return p.then(function(){ var b = FB.db.batch(); ck.forEach(function(o){ b.set(o[0], o[1]); }); return b.commit(); }); }, Promise.resolve())
+        .then(function(){ return FB.db.collection("gcfg").doc("zseason").set({ ch:cfg }); })
+        .then(function(){ Z.cfg = cfg; FE.textContent = "اترفع ✓ " + ar(ops.length / 2) + " سؤال"; snd("win"); setTimeout(zAdmin, 900); })
+        .catch(function(e){ FE.textContent = e && e.code === "permission-denied" ? "Firebase رفض — اتأكد إنك عملت Publish للقواعد الجديدة." : "مش بيرفع. النت؟"; });
+    };
+    rd.readAsText(f);
+  };
+}
+
+/* ═══ ربط الشاشات الجديدة باللعبة — الأطفال زي ما هم ═══ */
+(function(){
+  var oldMenu = renderMenu, oldBoard = renderBoard, oldAdmin = renderAdmin;
+  renderMenu = function(){
+    if(st.kid || !FB.uid) return oldMenu();
+    if(st.screen === "zplay") return zPlay();
+    return zHome();
+  };
+  renderBoard = function(){ if(st.kid || !FB.uid) return oldBoard(); return zBoard(); };
+  renderAdmin = function(){ if(!isAdmin()) return oldAdmin(); return zAdmin(); };
+  if(st.screen === "zplay") st.screen = "menu";   /* فتح اللعبة بيرجّعك للرئيسية */
+})();
 
 })();
 </script>
