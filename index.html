@@ -5038,8 +5038,10 @@ function zLoad(cb){
     FB.db.collection("gcfg").doc("zseason").get(),
     FB.db.collection("zruns").get(),
     FB.db.collection("gplayers").get(),
-    FB.db.collection("gpriv").doc(FB.uid).get().catch(function(){ return null; })
+    FB.db.collection("gpriv").doc(FB.uid).get().catch(function(){ return null; }),
+    FB.db.collection("zpen").get().catch(function(){ return null; })
   ]).then(function(r){
+    Z.pen = {}; if(r[4]) r[4].forEach(function(d){ Z.pen[d.id] = d.data(); });
     Z.cfg = (r[0].exists && r[0].data().ch) || {};
     Z.runs = {}; r[1].forEach(function(d){ Z.runs[d.id] = d.data(); });
     FB.players = {}; r[2].forEach(function(d){ FB.players[d.id] = d.data(); });
@@ -5072,6 +5074,10 @@ function zScoreOf(uid, ch){
   }
   return any ? { p:p, t:t } : null;
 }
+/* خصم ١٠ نقط على اللي كتب اسمه الأول بس */
+var ZPEN = 10;
+function zWords(v){ return zNameFix(v).split(" ").filter(Boolean).length; }
+function zPenOf(u){ var p = FB.players[u] || {}; return (Z.pen && Z.pen[u]) || zWords(p.n) < 2 ? ZPEN : 0; }
 function zQs(n){ return ar(n) + (n > 10 ? " سؤال" : " أسئلة"); }
 function zClosedList(){ return ZCH.filter(function(ch){ return zState(ch) === "shut"; }); }
 function zLoadAllClosed(cb){
@@ -5135,7 +5141,8 @@ function zHome(){
   }).join("");
 
   var TL = zClosedList(); if(!TL.length && zState("t") === "shut") TL = ["t"];
-  var tot = 0; TL.forEach(function(ch){ var sc = zScoreOf(FB.uid, ch); if(sc) tot += sc.p; });
+  var tot = 0, myPlayed = 0; TL.forEach(function(ch){ var sc = zScoreOf(FB.uid, ch); if(sc){ tot += sc.p; myPlayed++; } });
+  var myPen = (myPlayed && TL.join() !== "t") ? zPenOf(FB.uid) : 0; tot -= myPen;
   var tiles = [
     {id:"bd", t:"لوحة النتايج"}, {id:"pf", t:"الإعدادات"}, {id:"out", t:"خروج"}
   ].concat(zEditOpen() && !isAdmin() ? [{id:"ed", t:"عدّل بياناتي"}] : []).concat(isAdmin() ? [{id:"ad", t:"إدارة المسابقة"}] : []).map(function(t){
@@ -5144,7 +5151,7 @@ function zHome(){
 
   root.innerHTML = '<div class="zwrap">'+zBrand()+
     '<div class="zhd"><div><b class="ztl">جوّه الحكاية</b><span class="zsm">مسابقة سفر زكريا — أهلاً يا '+esc((me.n||"").split(" ")[0])+'</span></div></div>'+
-    feat+zPrize()+
+    feat+(myPen ? '<div class="zcard" style="padding:14px;border-color:rgba(255,155,138,.6)"><b style="color:#ff9b8a">اتخصم منك ١٠ نقط</b><p class="zsm" style="margin:4px 0 0">لأن اسمك كان مكتوب اسم أول بس. الاسم لازم يبقى بالعربي، اسمك واسم والدك.</p></div>' : '')+zPrize()+
     '<div class="zstats"><div class="zcard zst"><span>نقطك</span><b>'+ar(tot)+'</b></div>'+
       '<div class="zcard zst"><span>أسرتك</span><b>'+(me.fm==="x"?"بدون أسرة":(ZFAM[me.fm]||"—"))+'</b></div></div>'+
     '<h3 class="zh3">الجولات</h3>'+rows+
@@ -5199,10 +5206,12 @@ function zProfile(forced){
     if(!pickF){ E.textContent = "اختار أسرتك."; snd("no"); return; }
     g.disabled = true; g.textContent = "بيحفظ…";
     var up = { n:n }; if(pickF !== me.fm) up.fm = pickF;
-    Promise.all([
+    var penJob = (zWords(me.n) < 2 && !(Z.pen && Z.pen[FB.uid])) ? FB.db.collection("zpen").doc(FB.uid).set({ o:String(me.n || "").slice(0, 40), p:ZPEN, at:sv() }) : Promise.resolve();
+    Promise.all([ penJob,
       FB.db.collection("gplayers").doc(FB.uid).update(up),
       t !== Z.ph ? FB.db.collection("gpriv").doc(FB.uid).set({ ph:t }) : Promise.resolve()
     ]).then(function(){
+      if(zWords(me.n) < 2){ Z.pen = Z.pen || {}; Z.pen[FB.uid] = { p:ZPEN }; }
       var m = zMe(); m.n = n; m.fm = pickF; FB.players[FB.uid] = m; FB.me = m; Z.ph = t; st.name = n; save(); snd("win"); zHome();
     }).catch(function(e){ g.disabled = false; g.textContent = "احفظ"; E.textContent = "مش بيحفظ ("+((e&&e.code)||"?")+"). جرّب تاني."; });
   };
@@ -5449,7 +5458,8 @@ function zBoard(){
     var ppl = Object.keys(FB.players).map(function(u){
       var p = FB.players[u], tot = 0, tm = 0, n = 0;
       L.forEach(function(ch){ var s = zScoreOf(u, ch); if(s){ tot += s.p; tm += s.t; n++; } });
-      return { u:u, n:p.n || "لاعب", fm:p.fm || "", p:tot, t:tm, played:n };
+      var pen = (n && L.join() !== "t") ? zPenOf(u) : 0;
+      return { u:u, n:p.n || "لاعب", fm:p.fm || "", p:tot - pen, pen:pen, t:tm, played:n };
     });
     var ind = ppl.filter(function(x){ return x.played; }).sort(function(a, b){ return b.p - a.p || a.t - b.t; });
     var last = L[L.length - 1];
@@ -5468,7 +5478,8 @@ function zBoard(){
         '<span class="zsm">'+ar(f.pl)+' من '+ar(f.m)+' لعبوا '+zName(last)+'</span></div>'; }).join("")+
       '<p class="zsm" style="margin:6px 4px">كل واحد بيلعب جولة بيزوّد أسرته مشاركة. الأسرة اللي مشاركاتها أكتر في آخر المسابقة، أمناءها ياخدوا هدية. الترتيب نفسه فردي.</p>';
     else body = ind.slice(0, 50).map(function(x, i){
-      return '<div class="zrow'+(x.u===FB.uid?" zmine":"")+'"><b>'+ar(i+1)+'. '+esc(x.n)+' <small>'+(ZFAM[x.fm]&&x.fm!=="x"?ZFAM[x.fm]:"")+'</small></b><i>'+ar(x.p)+'</i></div>'; }).join("");
+      return '<div class="zrow'+(x.u===FB.uid?" zmine":"")+'"><b>'+ar(i+1)+'. '+esc(x.n)+' <small>'+(ZFAM[x.fm]&&x.fm!=="x"?ZFAM[x.fm]:"")+'</small></b><i>'+ar(x.p)+(x.pen?' <small style="color:#ff9b8a">(−'+ar(x.pen)+')</small>':'')+'</i></div>'; }).join("")+
+      (ind.some(function(x){ return x.pen; }) ? '<p class="zsm" style="margin:6px 4px;color:#ff9b8a">(−١٠) = خصم ١٠ نقط لأن الاسم كان مكتوب اسم أول بس.</p>' : '');
     var myI = ind.findIndex(function(x){ return x.u === FB.uid; });
     root.innerHTML = '<div class="zwrap">'+zBrand()+'<div class="zhd"><div><b class="ztl">لوحة النتايج</b>'+
       (last?'<span class="zsm">بعد '+zName(last)+'</span>':'')+'</div></div>'+
