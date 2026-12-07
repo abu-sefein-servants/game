@@ -3806,7 +3806,7 @@ function renderProfile(){
     var nm=document.getElementById("pf-n").value.trim(),
         mt=document.getElementById("pf-m").value.trim(),
         ph=document.getElementById("pf-t").value.trim();
-    if(nm.length<3){ eb.textContent="اكتب اسمك بالكامل."; snd("no"); return; }
+    nm=zNameFix(nm); if(!zNameOk(nm)){ eb.textContent=ZNAMEMSG; snd("no"); return; }
     if(ph && !/^01[0-9]{9}$/.test(ph)){ eb.textContent="التليفون لازم ١١ رقم ويبدأ بـ ٠١."; snd("no"); return; }
     if(!fbLive()){ eb.textContent="مفيش اتصال بالسيرفر."; return; }
     gb.disabled=true; gb.textContent="بيحفظ…";
@@ -3906,7 +3906,7 @@ function renderLogin(){
     if(!email || !pass) return err("لازم الإيميل والباسورد.");
     if(mode === "new"){
       var nm=val("li-n"), mt=val("li-m"), ph=val("li-t");
-      if(nm.length < 3) return err("اكتب اسمك بالكامل.");
+      nm = zNameFix(nm); if(!zNameOk(nm)) return err(ZNAMEMSG);
       if(pass.length < 6) return err("الباسورد لازم ٦ حروف على الأقل.");
       if(ph && !/^01[0-9]{9}$/.test(ph)) return err("التليفون لازم ١١ رقم ويبدأ بـ ٠١.");
       gb.disabled=true; gb.textContent="بيتسجّل…";
@@ -5095,6 +5095,7 @@ function zHome(){
   placeEl.textContent = "مسابقة زكريا";
   if(!Z.ok){ root.innerHTML = '<div class="zwrap"><p class="hint">بيحمّل…</p></div>'; zLoad(zHome); return; }
   var me = zMe();
+  if(zLive() && !isAdmin() && !zNameOk(me.n)){ return zAskName(); }   /* الاسم لازم عربي وثنائي */
   if(zLive() && !me.fm && !isAdmin()){ return zFam(); }   /* إنت مش محتاج تختار أسرة */
 
   var list = ["t"].concat(ZCH).filter(function(ch){ return ch !== "t" || zState("t") === "open" || zState("t") === "late"; });
@@ -5164,6 +5165,30 @@ function zHome(){
 }
 
 /* ── اختيار الأسرة (مرة واحدة) ── */
+var ZNAMEMSG = "اكتب اسمك بالعربي، اسمك واسم والدك على الأقل (مثلاً: مينا عادل).";
+function zNameFix(v){ return String(v || "").trim().replace(/\s+/g, " "); }
+function zNameOk(v){
+  v = zNameFix(v); var w = v.split(" ");
+  return v.length <= 40 && /^[\u0621-\u0652\u0670-\u06D3 ]+$/.test(v) && w.length >= 2 && w.every(function(x){ return x.length >= 2; });
+}
+function zAskName(){
+  placeEl.textContent = "اسمك";
+  var me = zMe();
+  root.innerHTML = '<div class="zwrap">'+zBrand()+'<div class="zcard" style="padding:20px">'+
+    '<b class="zbig" style="font-size:24px">محتاجين اسمك بالعربي</b>'+
+    '<p class="zsm" style="margin:8px 0 14px">عشان الترتيب والجوايز، اكتب اسمك بالعربي، اسمك واسم والدك على الأقل.</p>'+
+    '<label class="lf txt"><span>الاسم</span><input id="zn-n" type="text" autocomplete="name" placeholder="مثلاً: مينا عادل" value="'+(/[\u0621-\u064A]/.test(me.n||"") ? String(me.n).replace(/"/g,"") : "")+'"></label>'+
+    '<p class="lerr" id="zn-e">&nbsp;</p><button class="btn btn-go wide" id="zn-go">احفظ</button></div></div>';
+  var b = document.getElementById("zn-go"), E = document.getElementById("zn-e");
+  b.onclick = function(){
+    var v = zNameFix(document.getElementById("zn-n").value);
+    if(!zNameOk(v)){ E.textContent = ZNAMEMSG; snd("no"); return; }
+    b.disabled = true; b.textContent = "بيحفظ…";
+    FB.db.collection("gplayers").doc(FB.uid).update({ n:v }).then(function(){
+      var me = zMe(); me.n = v; FB.players[FB.uid] = me; FB.me = me; st.name = v; save(); zHome();
+    }).catch(function(e){ b.disabled = false; b.textContent = "احفظ"; E.textContent = "مش بيحفظ ("+((e&&e.code)||"?")+"). جرّب تاني."; });
+  };
+}
 function zFam(){
   placeEl.textContent = "أسرتك";
   root.innerHTML = '<div class="zwrap">'+zBrand()+'<div class="zcard" style="padding:20px">'+
