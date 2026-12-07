@@ -3810,13 +3810,13 @@ function renderProfile(){
     if(ph && !/^01[0-9]{9}$/.test(ph)){ eb.textContent="التليفون لازم ١١ رقم ويبدأ بـ ٠١."; snd("no"); return; }
     if(!fbLive()){ eb.textContent="مفيش اتصال بالسيرفر."; return; }
     gb.disabled=true; gb.textContent="بيحفظ…";
-    var jobs=[ FB.db.collection("gplayers").doc(FB.uid).set({ n:nm, mt:mt, at:sv() }) ];
-    if(ph) jobs.push(FB.db.collection("gpriv").doc(FB.uid).set({ ph:ph }));
+    var pref=FB.db.collection("gplayers").doc(FB.uid), keep=null; var jobs=[ pref.get().then(function(d){ if(d.exists){ keep=d.data(); return pref.update({ n:nm, mt:mt }); } return pref.set({ n:nm, mt:mt, at:sv() }); }) ];
+    if(ph) jobs.push(FB.db.collection("gpriv").doc(FB.uid).set({ ph:ph }).catch(function(){}));
     Promise.all(jobs).then(function(){
-      FB.me={n:nm, mt:mt}; FB.players[FB.uid]=FB.me; st.name=nm; save();
+      FB.me=Object.assign({}, keep||{}, {n:nm, mt:mt}); FB.players[FB.uid]=FB.me; st.name=nm; save();
       go("menu");
-    }).catch(function(){
-      gb.disabled=false; gb.textContent="يلا نبدأ"; eb.textContent="مش بيحفظ. النت؟";
+    }).catch(function(e){
+      gb.disabled=false; gb.textContent="يلا نبدأ"; eb.textContent="مش بيحفظ ("+((e&&e.code)||"?")+"). جرّب تاني.";
     });
   };
   setTimeout(function(){ try{ document.getElementById("pf-n").focus(); }catch(e){} },120);
