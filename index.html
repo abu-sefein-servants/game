@@ -5108,7 +5108,7 @@ function zHome(){
     var c = Z.cfg[cur], s = zState(cur), r = Z.runs[zRid(cur)];
     var btn = "", note = "";
     if(s === "soon"){ note = "بتفتح " + zDate(ms(c.o)) + "<br>" + zQs(c.q||15) + " — الجولة مفتوحة ساعة واحدة بس"; }
-    else if(s === "late" && !(r && !r.done)){ note = (r && r.done ? "خلصتها ✓ " : "الجولة قفلت. ") + "النتيجة هتظهر " + zClock(ms(c.c) + ZLATE); }
+    else if(s === "late" && !(r && !r.done)){ note = (r && r.done ? "خلصتها ✓ " : "الجولة قفلت. ") + "النتيجة هتظهر لما الكل يخلّص"; }
     else if(r && r.done){ note = "خلصتها ✓ النتيجة والإجابات الصح هتظهر بعد ما تقفل"; }
     else { btn = '<button class="btn btn-go wide" id="z-go">'+(r && r.i ? "كمّل من سؤال "+ar(r.i+1) : "ادخل الحكاية")+'</button>';
            note = zQs(c.q||15) + " — " + ar(ZSEC) + " ثانية لكل سؤال — محاولة واحدة<br>" + (s === "late" ? "كمّل بسرعة، الجولة قفلت" : "بتقفل " + zClock(ms(c.c)) + " — ابدأ بدري عشان تلحق"); }
@@ -5125,7 +5125,7 @@ function zHome(){
     var s = zState(ch), c = Z.cfg[ch] || {}, r = Z.runs[zRid(ch)], right = "";
     if(s === "soon") right = "بتفتح " + fmtDay(ms(c.o));
     else if(s === "open") right = r && r.done ? "خلصتها ✓" : "مفتوحة";
-    else if(s === "late") right = "النتيجة " + zClock(ms(c.c) + ZLATE);
+    else if(s === "late") right = "قفلت";
     else if(s === "shut"){ var sc = zScoreOf(FB.uid, ch); right = sc ? ar(sc.p) + " نقطة" : (Z.closed[ch] ? "ملعبتهاش" : "…");
       if(!Z.closed[ch]) zLoadClosed(ch, function(){ if(st.screen === "menu" && !Z.play) zHome(); }); }
     else right = "—";
@@ -5343,7 +5343,7 @@ function zEnd(){
   placeEl.textContent = zName(P.ch);
   root.innerHTML = '<div class="zwrap"><div class="zcard zfeat">'+zArt(P.ch)+'<div class="zscrim"></div><div class="zfin">'+
     '<span class="zchip">خلصت ✓</span><b class="zbig">إجاباتك اتسجلت</b>'+
-    '<p class="znote">النتيجة والإجابات الصح هتظهر '+(c.c?zDate(ms(c.c)+ZLATE):'بعد ما الجولة تقفل')+'.</p></div></div>'+
+    '<p class="znote">النتيجة والإجابات الصح هتظهر بعد ما الجولة تقفل والكل يخلّص.</p></div></div>'+
     '<button class="btn btn-go wide" id="z-h">الرئيسية</button></div>';
   document.getElementById("z-h").onclick = function(){ snd("tap"); Z.play = null; Z.ok = 0; go("menu"); };
 }
