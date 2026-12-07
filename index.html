@@ -3792,7 +3792,7 @@ function renderProfile(){
          '<input id="pf-n" type="text" placeholder="زي ما الخدام بينادوك"></label>'+
        '<label class="lf txt"><span>الاجتماع</span>'+
          '<input id="pf-m" type="text" placeholder="أبو سيفين للشباب"></label>'+
-       '<label class="lf txt"><span>التليفون — اختياري</span>'+
+       '<label class="lf txt"><span>رقم التليفون</span>'+
          '<input id="pf-t" type="tel" placeholder="01xxxxxxxxx"></label>'+
        '<p class="lerr" id="pf-e">&nbsp;</p>'+
        '<button class="btn btn-go wide" id="pf-go">يلا نبدأ</button>'+
@@ -3807,7 +3807,7 @@ function renderProfile(){
         mt=document.getElementById("pf-m").value.trim(),
         ph=document.getElementById("pf-t").value.trim();
     nm=zNameFix(nm); if(!zNameOk(nm)){ eb.textContent=ZNAMEMSG; snd("no"); return; }
-    if(ph && !/^01[0-9]{9}$/.test(ph)){ eb.textContent="التليفون لازم ١١ رقم ويبدأ بـ ٠١."; snd("no"); return; }
+    if(!/^01[0-9]{9}$/.test(ph)){ eb.textContent="التليفون لازم ١١ رقم ويبدأ بـ ٠١."; snd("no"); return; }
     if(!fbLive()){ eb.textContent="مفيش اتصال بالسيرفر."; return; }
     gb.disabled=true; gb.textContent="بيحفظ…";
     var pref=FB.db.collection("gplayers").doc(FB.uid), keep=null; var jobs=[ pref.get().then(function(d){ if(d.exists){ keep=d.data(); return pref.update({ n:nm, mt:mt }); } return pref.set({ n:nm, mt:mt, at:sv() }); }) ];
@@ -3849,7 +3849,7 @@ function renderLogin(){
            fld("الإيميل","li-e","email","name@gmail.com")+
            fld("الباسورد","li-p","password","٦ حروف على الأقل")+
            fld("الاجتماع","li-m","text","أبو سيفين للشباب")+
-           fld("التليفون — اختياري","li-t","tel","01xxxxxxxxx");
+           fld("رقم التليفون","li-t","tel","01xxxxxxxxx");
   } else if(mode === "forgot"){
     form = fld("الإيميل","li-e","email","name@gmail.com");
   } else {
@@ -3908,7 +3908,7 @@ function renderLogin(){
       var nm=val("li-n"), mt=val("li-m"), ph=val("li-t");
       nm = zNameFix(nm); if(!zNameOk(nm)) return err(ZNAMEMSG);
       if(pass.length < 6) return err("الباسورد لازم ٦ حروف على الأقل.");
-      if(ph && !/^01[0-9]{9}$/.test(ph)) return err("التليفون لازم ١١ رقم ويبدأ بـ ٠١.");
+      if(!/^01[0-9]{9}$/.test(ph)) return err("التليفون لازم ١١ رقم ويبدأ بـ ٠١.");
       gb.disabled=true; gb.textContent="بيتسجّل…";
       fbSignUp(email, pass, nm, mt, ph,
         function(){ st.name=nm; st.kid=0; st.lvl=3; save(); go("menu"); },
@@ -5064,7 +5064,7 @@ function zLoadClosed(ch, cb){
 }
 function zScoreOf(uid, ch){
   var C = Z.closed[ch]; if(!C) return null;
-  var p = 0, t = 0, any = 0, q = (Z.cfg[ch] || {}).q || 8;
+  var p = 0, t = 0, any = 0, q = (Z.cfg[ch] || {}).q || 15;
   for(var n = 1; n <= q; n++){
     var a = C.a[uid + "_" + n], k = C.k[String(n)];
     if(a) any = 1;
@@ -5095,8 +5095,8 @@ function zHome(){
   placeEl.textContent = "مسابقة زكريا";
   if(!Z.ok){ root.innerHTML = '<div class="zwrap"><p class="hint">بيحمّل…</p></div>'; zLoad(zHome); return; }
   var me = zMe();
-  if(zLive() && !isAdmin() && !zNameOk(me.n)){ return zAskName(); }   /* الاسم لازم عربي وثنائي */
-  if(zLive() && !me.fm && !isAdmin()){ return zFam(); }   /* إنت مش محتاج تختار أسرة */
+  /* الاسم بالعربي + التليفون + الأسرة: لازم كلهم (إنت مستثنى) */
+  if(zLive() && !isAdmin() && (!zNameOk(me.n) || !Z.ph || !me.fm)){ return zProfile(true); }
 
   var list = ["t"].concat(ZCH).filter(function(ch){ return ch !== "t" || zState("t") === "open" || zState("t") === "late"; });
   var cur = list.filter(function(ch){ return zState(ch) === "open" || zState(ch) === "late"; })[0]
@@ -5138,7 +5138,7 @@ function zHome(){
   var tot = 0; TL.forEach(function(ch){ var sc = zScoreOf(FB.uid, ch); if(sc) tot += sc.p; });
   var tiles = [
     {id:"bd", t:"لوحة النتايج"}, {id:"pf", t:"الإعدادات"}, {id:"out", t:"خروج"}
-  ].concat(isAdmin() ? [{id:"ad", t:"إدارة المسابقة"}] : []).map(function(t){
+  ].concat(zEditOpen() && !isAdmin() ? [{id:"ed", t:"عدّل بياناتي"}] : []).concat(isAdmin() ? [{id:"ad", t:"إدارة المسابقة"}] : []).map(function(t){
     return '<button class="zbtn2" id="zt-'+t.id+'">'+t.t+'</button>';
   }).join("");
 
@@ -5157,6 +5157,7 @@ function zHome(){
   document.getElementById("zt-bd").onclick = function(){ snd("tap"); go("board"); };
   document.getElementById("zt-pf").onclick = function(){ snd("tap"); go("prefs"); };
   document.getElementById("zt-out").onclick = function(){ snd("tap"); Z.ok = 0; logout(); };
+  var ed = document.getElementById("zt-ed"); if(ed) ed.onclick = function(){ snd("tap"); zProfile(false); };
   var ad = document.getElementById("zt-ad"); if(ad) ad.onclick = function(){ snd("tap"); go("admin"); };
   wireInstall();
   /* النقط بتاعة الجولات المقفولة بتيجي بعد الرسم */
@@ -5170,6 +5171,41 @@ function zNameFix(v){ return String(v || "").trim().replace(/\s+/g, " "); }
 function zNameOk(v){
   v = zNameFix(v); var w = v.split(" ");
   return v.length <= 40 && /^[\u0621-\u0652\u0670-\u06D3 ]+$/.test(v) && w.length >= 2 && w.every(function(x){ return x.length >= 2; });
+}
+var ZEDIT = Date.UTC(2026, 11, 8, 22, 0);   /* تعديل البيانات مفتوح لحد آخر يوم الثلاثاء ٨ ديسمبر */
+function zEditOpen(){ return Date.now() < ZEDIT; }
+function zProfile(forced){
+  placeEl.textContent = "بياناتك";
+  var me = zMe(), canFam = !me.fm || zEditOpen(), pickF = me.fm || "";
+  var nm0 = /[\u0621-\u064A]/.test(me.n || "") ? String(me.n).replace(/"/g, "") : "";
+  root.innerHTML = '<div class="zwrap">'+zBrand()+'<div class="zcard" style="padding:20px">'+
+    '<b class="zbig" style="font-size:24px">'+(forced ? "كمّل بياناتك" : "عدّل بياناتك")+'</b>'+
+    '<p class="zsm" style="margin:8px 0 14px">'+(forced ? "عشان تكمّل في المسابقة لازم اسمك بالعربي (اسمك واسم والدك)، ورقم تليفونك، وأسرتك." : "تقدر تعدّل بياناتك لحد آخر النهارده.")+'</p>'+
+    '<label class="lf txt"><span>الاسم بالعربي</span><input id="zp-n" type="text" autocomplete="name" placeholder="مثلاً: مينا عادل" value="'+nm0+'"></label>'+
+    '<label class="lf txt"><span>رقم التليفون</span><input id="zp-t" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" value="'+(Z.ph||"")+'"></label>'+
+    '<p class="zsm" style="margin:12px 0 6px">أسرتك'+(canFam ? "" : " (مش بتتغيّر دلوقتي)")+'</p>'+
+    '<div class="zfams">'+Object.keys(ZFAM).map(function(k){
+      return '<button class="zfam'+(k===pickF?" on":"")+'" data-f="'+k+'"'+(canFam?"":" disabled")+' style="'+(k===pickF?"outline:3px solid #ffd98a;":"")+'">'+ZFAM[k]+'</button>'; }).join("")+'</div>'+
+    '<p class="lerr" id="zp-e">&nbsp;</p><button class="btn btn-go wide" id="zp-go">احفظ</button>'+
+    (forced ? "" : '<p class="lskip"><button id="zp-x">رجوع</button></p>')+'</div></div>';
+  root.querySelectorAll(".zfam").forEach(function(b){ b.onclick = function(){
+    pickF = b.dataset.f; root.querySelectorAll(".zfam").forEach(function(x){ x.style.outline = x === b ? "3px solid #ffd98a" : ""; }); }; });
+  var x = document.getElementById("zp-x"); if(x) x.onclick = function(){ zHome(); };
+  var g = document.getElementById("zp-go"), E = document.getElementById("zp-e");
+  g.onclick = function(){
+    var n = zNameFix(document.getElementById("zp-n").value), t = String(document.getElementById("zp-t").value).replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/\D/g, "");
+    if(!zNameOk(n)){ E.textContent = ZNAMEMSG; snd("no"); return; }
+    if(!/^01[0-9]{9}$/.test(t)){ E.textContent = "رقم التليفون لازم ١١ رقم ويبدأ بـ ٠١."; snd("no"); return; }
+    if(!pickF){ E.textContent = "اختار أسرتك."; snd("no"); return; }
+    g.disabled = true; g.textContent = "بيحفظ…";
+    var up = { n:n }; if(pickF !== me.fm) up.fm = pickF;
+    Promise.all([
+      FB.db.collection("gplayers").doc(FB.uid).update(up),
+      t !== Z.ph ? FB.db.collection("gpriv").doc(FB.uid).set({ ph:t }) : Promise.resolve()
+    ]).then(function(){
+      var m = zMe(); m.n = n; m.fm = pickF; FB.players[FB.uid] = m; FB.me = m; Z.ph = t; st.name = n; save(); snd("win"); zHome();
+    }).catch(function(e){ g.disabled = false; g.textContent = "احفظ"; E.textContent = "مش بيحفظ ("+((e&&e.code)||"?")+"). جرّب تاني."; });
+  };
 }
 function zAskName(){
   placeEl.textContent = "اسمك";
